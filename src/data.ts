@@ -46,16 +46,20 @@ export const produtos: Produto[] = [
       'Painel de inadimplência com cobrança por WhatsApp',
       'Cursos com controle de vagas e lista de inscritos',
       'Campeonatos com trava de adimplência e motor de regras de placar',
+      // Situação de 03/11/2026: placar, telão e súmula construídos, em teste com pessoas.
+      'Placar ao vivo com telão público, apito, julgamento por vários árbitros e súmula gravada',
       'Exames de faixa, ranking, certificados e videoteca',
     ],
     stack: ['React 19', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind', 'Vitest', 'Vercel'],
-    status: 'Em desenvolvimento · pilotos em preparação',
+    // Em 03/11/2026 as entregas novas esperam o teste com pessoas antes do primeiro piloto.
+    status: 'Em desenvolvimento · em teste com pessoas antes do primeiro piloto',
   },
   {
     nome: 'SoFi OS',
     emoji: '💇🏿',
+    // Resumo de 03/11/2026: o produto passou a cobrir delivery, estoque e agendamento, sem citar clientes pelo nome.
     resumo:
-      'Agendamento de serviços e vendas online para pequenos negócios, com painel de pedidos, estoque e ficha técnica.',
+      'Plataforma para vários pequenos negócios ao mesmo tempo, cada um isolado no banco: agendamento de serviços, estoque com catálogo público e, em seguida, o acompanhamento de pedidos de delivery.',
     destaques: [
       'Vários estabelecimentos, cada um com marca, horários e PIX próprios',
       'Serviços com ficha técnica e custo de insumos',
@@ -64,7 +68,8 @@ export const produtos: Produto[] = [
       'Painel KDS em quadro kanban',
     ],
     stack: ['React', 'TypeScript', 'Supabase', 'Tailwind', 'Bun'],
-    status: 'Em desenvolvimento',
+    // Em 03/11/2026 há um ambiente de teste no ar para uma loja de celulares; o delivery ainda é planejamento.
+    status: 'Em desenvolvimento · loja de celulares em teste',
   },
 ]
 
@@ -100,7 +105,8 @@ export const instituicoes: Instituicao[] = [
     sigla: 'Cursos de drone',
     nome: 'Plataforma de um instrutor de drones táticos',
     trabalho:
-      'Projeto iniciado em out/2026: avaliação de segurança, LGPD e acessibilidade da maquete feita pelo cliente no Google AI Studio, roteiro em fases e base da plataforma em Laravel 13 + React (40 testes passando). Próximas fases: login e permissões no servidor, pagamento confirmado pelo servidor e documentos dos alunos protegidos.',
+      // Situação de 03/11/2026: telas públicas e painel de cursos prontos para demonstração; a publicação depende da hospedagem.
+      'Projeto iniciado em out/2026: avaliação de segurança, LGPD e acessibilidade da maquete feita pelo cliente no Google AI Studio, roteiro em fases e plataforma em Laravel 13 + React, com papéis de aluno, instrutor e administrador no servidor, páginas Sobre e Cursos, painel de cursos e versão que abre sem internet. Próximas fases: módulos e aulas em vídeo, pagamento confirmado pelo servidor e publicação.',
     stack: ['Laravel 13', 'React', 'TypeScript', 'MySQL'],
   },
   {
@@ -193,6 +199,196 @@ export const codigoAberto: Repo[] = [
   { nome: 'app_oficina_mecanica', descricao: 'Ordens de serviço, clientes, veículos e peças para oficinas.', stack: ['Python', 'Flet'] },
   { nome: 'DojoManager-Comercial', descricao: 'Primeira versão do Dojo Manager, sem custo de servidor.', stack: ['Google Apps Script'] },
 ]
+
+// ---------------------------------------------------------------------------
+// MAPA DE TODOS OS PROJETOS (situação de 14/11/2026)
+// Mostra cada repositório do GitHub em três frases: para que serve, onde estamos
+// e para onde vamos. Regra de privacidade (LGPD e combinado com os clientes):
+// repositório privado aparece SEM o nome do cliente e SEM link, só com uma
+// descrição genérica do tipo de negócio (ex.: "uma loja de celulares").
+// ---------------------------------------------------------------------------
+
+// Formato de um projeto do mapa.
+// - titulo: nome que aparece na tela (ex.: 'Dojo Manager'). Nos privados de cliente, é genérico.
+// - repo: nome do repositório público no GitHub (ex.: 'placar-eletronico'). Vazio = sem link.
+// - privado: true quando o código não é público; a tela mostra o selo "privado".
+// - serve: para que o projeto serve, em uma frase.
+// - agora: onde o projeto está hoje.
+// - proximo: o próximo passo planejado (sem prometer data que não depende de nós).
+export type ProjetoDoMapa = {
+  titulo: string
+  repo?: string
+  privado: boolean
+  serve: string
+  agora: string
+  proximo: string
+}
+
+// Os projetos agrupados por tipo. Cada grupo vira um bloco que abre e fecha na tela.
+export const mapaProjetos: { grupo: string; descricao: string; projetos: ProjetoDoMapa[] }[] = [
+  {
+    grupo: 'Produtos próprios',
+    descricao: 'Plataformas que eu crio e mantenho.',
+    projetos: [
+      {
+        titulo: 'Dojo Manager',
+        privado: true,
+        serve: 'Gestão de academias, federações e confederações de artes marciais: alunos, chamada, financeiro, cursos, campeonatos e placar.',
+        agora: '35 entregas construídas, juntas numa versão de integração para o teste com pessoas.',
+        proximo: 'Homologação, contas de teste, abertura do código e primeiro piloto com uma equipe de lutas.',
+      },
+      {
+        // Regra de 24/10/2026: as funcionalidades do SoFi só mudam aqui depois do piloto da loja.
+        titulo: 'SoFi OS',
+        privado: true,
+        serve: 'Uma plataforma para vários pequenos negócios ao mesmo tempo, cada um com os seus dados isolados.',
+        agora: 'Ambiente de teste de uma loja no ar, esperando o teste com o cliente.',
+        proximo: 'Primeiro piloto e, depois, abrir o código.',
+      },
+      {
+        titulo: 'Módulo de oficina',
+        privado: true,
+        serve: 'Diagnóstico guiado para oficinas de bicicleta, patinete e scooter elétrica, do sintoma ao teste certo.',
+        agora: 'Começo do projeto: a base de conhecimento está sendo organizada; as telas ainda não existem.',
+        proximo: 'Virar um módulo do SoFi OS, junto com agendamento e orçamento.',
+      },
+      {
+        titulo: 'Contador de estoque',
+        privado: true,
+        serve: 'App de celular para contar estoque lendo o código de barras e exportar no formato que o sistema da loja pede.',
+        agora: 'Só o plano escrito; ainda não tem código.',
+        proximo: 'Começar a construção depois do piloto da loja.',
+      },
+    ],
+  },
+  {
+    grupo: 'Clientes e instituições',
+    descricao: 'Trabalho para organizações reais. Os privados aparecem sem o nome do cliente.',
+    projetos: [
+      {
+        titulo: 'IBTO · site institucional',
+        repo: 'Instituto-Brasileiro-de-Treinamento-Operacional',
+        privado: false,
+        serve: 'Site do Instituto Brasileiro de Treinamento Operacional, com blog, eventos e Rede Nacional de instrutores.',
+        agora: 'No ar, com 53 tarefas concluídas.',
+        proximo: 'Seguir depois da reunião com a diretoria.',
+      },
+      {
+        titulo: 'IBTO · plataforma de cursos',
+        repo: 'ibto-plataforma',
+        privado: false,
+        serve: 'Cursos online com matrícula, provas, certificados com validação pública e área do filiado.',
+        agora: 'Em homologação (ambiente de teste) para o piloto.',
+        proximo: 'Piloto com a diretoria e publicação.',
+      },
+      {
+        // O repositório da CBSA é da própria confederação; por isso não há link para o meu GitHub.
+        titulo: 'CBSA · portal e painel',
+        privado: true,
+        serve: 'Portal da Confederação Brasileira de Sambo e o novo painel administrativo em Laravel.',
+        agora: 'Portal em produção; painel em construção.',
+        proximo: 'Continuar o painel depois da liberação do jurídico.',
+      },
+      {
+        titulo: 'Plataforma de cursos de drones',
+        privado: true,
+        serve: 'Plataforma de cursos de um instrutor de drones táticos, feita a partir da maquete do cliente.',
+        agora: 'Telas públicas e painel de cursos prontos para demonstração.',
+        proximo: 'Definir a hospedagem e publicar.',
+      },
+      {
+        titulo: 'Landing page de uma equipe de lutas',
+        privado: true,
+        serve: 'Página de apresentação ligada ao Dojo Manager.',
+        agora: 'No ar.',
+        proximo: 'Receber os dados do Dojo Manager quando o piloto começar.',
+      },
+      {
+        titulo: 'Clientes do SoFi OS (3 repositórios sem código)',
+        privado: true,
+        serve: 'Guardam só o combinado com cada cliente (escopo, marca e pedidos): uma loja de celulares, um restaurante e um comércio com entregas.',
+        agora: 'Loja com ambiente de teste no ar; os outros dois em levantamento do que precisam.',
+        proximo: 'Teste com a loja; depois, a venda no balcão do restaurante.',
+      },
+    ],
+  },
+  {
+    grupo: 'Versões anteriores e protótipos',
+    descricao: 'Onde aprendi o que hoje está nos produtos.',
+    projetos: [
+      {
+        titulo: 'DojoManager-Comercial',
+        repo: 'DojoManager-Comercial',
+        privado: false,
+        serve: 'Primeira versão do Dojo Manager, feita em Google Apps Script, sem custo de servidor.',
+        agora: 'Encerrada; substituída pela versão em React + Supabase.',
+        proximo: 'Fica como histórico.',
+      },
+      {
+        titulo: 'Dojo Manager em Firebase e versão para uma confederação',
+        privado: true,
+        serve: 'Segunda e terceira tentativas do Dojo Manager.',
+        agora: 'Encerradas; o aprendizado foi para a versão atual.',
+        proximo: 'Fica como histórico.',
+      },
+      {
+        titulo: 'placar-eletronico',
+        repo: 'placar-eletronico',
+        privado: false,
+        serve: 'Placar eletrônico adaptativo para Sambo e outras artes marciais, em Python.',
+        agora: 'Pronto; a ideia virou o placar ao vivo do Dojo Manager.',
+        proximo: 'Manter como código aberto.',
+      },
+      {
+        titulo: 'smart-manager-pro e gestor-delivery',
+        repo: 'gestor-delivery',
+        privado: false,
+        serve: 'Gestão de salões e de delivery com painel de cozinha, feitos em Google Apps Script.',
+        agora: 'Encerrados; a lógica de pedidos serviu de base para o SoFi OS.',
+        proximo: 'Fica como referência.',
+      },
+      {
+        titulo: 'Apps de oficina mecânica',
+        repo: 'app_oficina_mecanica',
+        privado: false,
+        serve: 'Clientes, veículos, peças, orçamento e ordem de serviço, em Python + Flet (há também versões privadas antigas).',
+        agora: 'Parados; as ideias de ordem de serviço vão para o módulo de oficina.',
+        proximo: 'Fica como referência.',
+      },
+      {
+        titulo: 'App para uma federação de artes marciais',
+        privado: true,
+        serve: 'App em Python + Flet com materiais de treino e análise de movimento para alunos e instrutores.',
+        agora: 'Parado na versão 0.7.',
+        proximo: 'As funções entram no Dojo Manager.',
+      },
+      {
+        titulo: 'krav_maga_analyzer',
+        repo: 'krav_maga_analyzer',
+        privado: false,
+        serve: 'Compara o vídeo do aluno com o do mestre e dá uma pontuação ao movimento.',
+        agora: 'Protótipo em Python.',
+        proximo: 'Avaliar como função futura do Dojo Manager.',
+      },
+    ],
+  },
+]
+
+// Repositórios de estudo (cursos, bootcamps e exercícios). Ficam só como lista de nomes,
+// porque mostram o caminho de aprendizado; não são produtos.
+export const estudos = {
+  // Nomes dos repositórios públicos de estudo (cada nome vira um link para o GitHub).
+  publicos: [
+    'quiz_sfpc', 'app-receitas', 'dose-certa', 'regressao-linear', 'page-teste', 'ia-com-python',
+    'processar-imagem-py', 'ocb', 'ape', 'bank_system_python', 'lista_de_compras', 'geracpfpython',
+    'ebook-da-cozinha-para-o-codigo', 'friendly-memory', 'PythonExercicios', 'studious-adventure',
+    'ursos_e_cobras', 'supreme-adventure', 'blog-dev-frontend', 'blog-dev-backend',
+    'Bootcamp-BairesDev---Machine-Learning-Training', 'supreme-octo-train',
+  ],
+  // Frase sobre os privados de estudo: só a quantidade e o tipo, sem nomes.
+  privados:
+    'Mais 13 repositórios privados com exercícios de cursos (técnico, lógica de programação, Java, Git) e protótipos pessoais com IA e automação.',
+}
 
 export type Experiencia = {
   cargo: string

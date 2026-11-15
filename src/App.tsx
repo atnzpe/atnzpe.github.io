@@ -3,9 +3,11 @@ import {
   certificacoes,
   codigoAberto,
   depoimentos,
+  estudos,
   experiencias,
   formacao,
   instituicoes,
+  mapaProjetos,
   perfil,
   produtos,
   sobre,
@@ -17,6 +19,8 @@ const navegacao = [
   { id: 'produtos', rotulo: 'Produtos' },
   { id: 'instituicoes', rotulo: 'Instituições' },
   { id: 'depoimentos', rotulo: 'Depoimentos' },
+  // Atalho para o mapa com todos os repositórios (entrou em 14/11/2026).
+  { id: 'mapa', rotulo: 'Projetos' },
   { id: 'experiencia', rotulo: 'Experiência' },
   { id: 'contato', rotulo: 'Contato' },
 ]
@@ -298,6 +302,82 @@ export default function App() {
               </li>
             ))}
           </ul>
+        </Secao>
+
+        {/* Mapa dos projetos: todos os repositórios, em blocos que abrem e fecham (details/summary,
+            que funciona sem JavaScript e com leitor de tela). Privados aparecem sem link e sem nome de cliente. */}
+        <Secao id="mapa" titulo="Mapa dos projetos">
+          <p className="mb-6 text-sm text-[var(--muted)]">
+            Todos os meus repositórios: para que servem, onde estamos e para onde vamos. Os privados aparecem
+            sem o nome do cliente, de acordo com a LGPD e com o combinado com cada cliente.
+          </p>
+          <div className="space-y-4">
+            {/* Um bloco por grupo; o primeiro já vem aberto para mostrar o formato. */}
+            {mapaProjetos.map((grupo, indice) => (
+              <details
+                key={grupo.grupo}
+                open={indice === 0}
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+              >
+                <summary className="cursor-pointer font-semibold">
+                  {grupo.grupo} <span className="font-normal text-[var(--muted)]">· {grupo.descricao}</span>
+                </summary>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {grupo.projetos.map((projeto) => (
+                    <li key={projeto.titulo} className="rounded-xl border border-[var(--border)] p-4">
+                      <p className="flex flex-wrap items-center gap-2 font-semibold">
+                        {/* Só os públicos ganham link para o GitHub; se não houver repo, o título fica sem link. */}
+                        {projeto.repo ? (
+                          <LinkExterno href={`${perfil.github}/${projeto.repo}`}>{projeto.titulo}</LinkExterno>
+                        ) : (
+                          projeto.titulo
+                        )}
+                        {/* Selo "privado" para deixar claro por que não há link. */}
+                        {projeto.privado && <Tag>privado</Tag>}
+                      </p>
+                      {/* Lista de definições: o rótulo (Serve para, Onde estamos, Próximo passo) e o texto. */}
+                      <dl className="mt-2 space-y-1 text-sm leading-relaxed">
+                        <div>
+                          <dt className="inline font-medium">Serve para: </dt>
+                          <dd className="inline">{projeto.serve}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-medium">Onde estamos: </dt>
+                          <dd className="inline">{projeto.agora}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-medium">Próximo passo: </dt>
+                          <dd className="inline">{projeto.proximo}</dd>
+                        </div>
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+
+            {/* Último bloco: repositórios de estudo, só como lista de nomes com link. */}
+            <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <summary className="cursor-pointer font-semibold">
+                Estudos e cursos <span className="font-normal text-[var(--muted)]">· o caminho de aprendizado</span>
+              </summary>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {estudos.publicos.map((nome) => (
+                  <li key={nome}>
+                    <a
+                      href={`${perfil.github}/${nome}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs text-[var(--accent)] underline-offset-4 hover:underline"
+                    >
+                      {nome}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-[var(--muted)]">{estudos.privados}</p>
+            </details>
+          </div>
         </Secao>
 
         <Secao id="experiencia" titulo="Experiência">
