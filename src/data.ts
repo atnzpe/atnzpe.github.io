@@ -201,7 +201,7 @@ export const codigoAberto: Repo[] = [
 ]
 
 // ---------------------------------------------------------------------------
-// MAPA DE TODOS OS PROJETOS (situação de 14/11/2026)
+// MAPA DE TODOS OS PROJETOS (situação de 15/11/2026)
 // Mostra cada repositório do GitHub em três frases: para que serve, onde estamos
 // e para onde vamos. Regra de privacidade (LGPD e combinado com os clientes):
 // repositório privado aparece SEM o nome do cliente e SEM link, só com uma
@@ -249,8 +249,9 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         titulo: 'Módulo de oficina',
         privado: true,
         serve: 'Diagnóstico guiado para oficinas de bicicleta, patinete e scooter elétrica, do sintoma ao teste certo.',
-        agora: 'Começo do projeto: a base de conhecimento está sendo organizada; as telas ainda não existem.',
-        proximo: 'Virar um módulo do SoFi OS, junto com agendamento e orçamento.',
+        // Situação de 15/11/2026: base de conhecimento transcrita e protótipo da consulta; piloto combinado (cliente sem nome, LGPD).
+        agora: 'Base de conhecimento com 205 fichas transcritas e protótipo da consulta, que funciona sem internet. Piloto combinado com uma rede de lojas de bicicleta.',
+        proximo: 'Revisão das fichas pelo autor e o módulo dentro do SoFi OS, com agendamento e orçamento.',
       },
       {
         titulo: 'Contador de estoque',
@@ -304,11 +305,12 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         proximo: 'Receber os dados do Dojo Manager quando o piloto começar.',
       },
       {
-        titulo: 'Clientes do SoFi OS (3 repositórios sem código)',
+        // 15/11/2026: entrou o quarto cliente, uma rede de lojas de bicicleta (piloto do módulo de oficina).
+        titulo: 'Clientes do SoFi OS (4 repositórios sem código)',
         privado: true,
-        serve: 'Guardam só o combinado com cada cliente (escopo, marca e pedidos): uma loja de celulares, um restaurante e um comércio com entregas.',
-        agora: 'Loja com ambiente de teste no ar; os outros dois em levantamento do que precisam.',
-        proximo: 'Teste com a loja; depois, a venda no balcão do restaurante.',
+        serve: 'Guardam só o combinado com cada cliente (escopo, marca e pedidos): uma loja de celulares, um restaurante, um comércio com entregas e uma rede de lojas de bicicleta.',
+        agora: 'Loja com ambiente de teste no ar; os outros três em levantamento do que precisam.',
+        proximo: 'Teste com a loja; depois, a venda no balcão do restaurante e a primeira loja de bicicleta.',
       },
     ],
   },
@@ -335,7 +337,8 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         titulo: 'placar-eletronico',
         repo: 'placar-eletronico',
         privado: false,
-        serve: 'Placar eletrônico adaptativo para Sambo e outras artes marciais, em Python.',
+        // Há também uma versão privada (com os sons do árbitro), guardada no GitHub em 15/11/2026.
+        serve: 'Placar eletrônico adaptativo para Sambo e outras artes marciais, em Python (há também uma versão privada com os sons do árbitro).',
         agora: 'Pronto; a ideia virou o placar ao vivo do Dojo Manager.',
         proximo: 'Manter como código aberto.',
       },
@@ -372,6 +375,37 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
       },
     ],
   },
+  {
+    // Grupo novo de 15/11/2026: três apps em Python + Flet que viram APK para celular e TV Android.
+    grupo: 'Apps Android',
+    descricao: 'Apps em Python + Flet que estão virando APK para celular e TV.',
+    projetos: [
+      {
+        titulo: 'quiz_sfpc',
+        repo: 'quiz_sfpc',
+        privado: false,
+        serve: 'Simulado para a certificação Scrum Foundation (SFPC), com perguntas de múltipla escolha e resultado.',
+        agora: 'Funciona no computador.',
+        proximo: 'Gerar o APK pelo GitHub Actions e testar no celular e na TV.',
+      },
+      {
+        titulo: 'app-receitas',
+        repo: 'app-receitas',
+        privado: false,
+        serve: 'Guia de receitas que funciona sem internet, com login, categorias, favoritos e tema claro e escuro.',
+        agora: 'Funciona no computador, em arquitetura MVVM.',
+        proximo: 'Gerar o APK e testar no celular.',
+      },
+      {
+        titulo: 'dose-certa',
+        repo: 'dose-certa',
+        privado: false,
+        serve: 'Controle de estoque de bebidas para bares: cálculo de doses, contagem, cardápio para WhatsApp e relatórios.',
+        agora: 'Funciona no computador, sem internet.',
+        proximo: 'Tirar o banco de exemplo do repositório e gerar o APK.',
+      },
+    ],
+  },
 ]
 
 // Repositórios de estudo (cursos, bootcamps e exercícios). Ficam só como lista de nomes,
@@ -379,7 +413,8 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
 export const estudos = {
   // Nomes dos repositórios públicos de estudo (cada nome vira um link para o GitHub).
   publicos: [
-    'quiz_sfpc', 'app-receitas', 'dose-certa', 'regressao-linear', 'page-teste', 'ia-com-python',
+    // quiz_sfpc, app-receitas e dose-certa saíram daqui em 15/11/2026: viraram o grupo "Apps Android".
+    'regressao-linear', 'page-teste', 'ia-com-python',
     'processar-imagem-py', 'ocb', 'ape', 'bank_system_python', 'lista_de_compras', 'geracpfpython',
     'ebook-da-cozinha-para-o-codigo', 'friendly-memory', 'PythonExercicios', 'studious-adventure',
     'ursos_e_cobras', 'supreme-adventure', 'blog-dev-frontend', 'blog-dev-backend',
