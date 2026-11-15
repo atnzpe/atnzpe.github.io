@@ -22,6 +22,8 @@ export const sobre = [
   'Hoje sou Auxiliar de Estoque na Gaúcho Parafusos, em Igarassu: organizo o estoque e o cadastro de produtos e ajudo a implantar processos e rotinas no setor. É o mesmo trabalho de implantação que fiz por 14 anos, agora no chão do armazém, e ele alimenta direto o que construo em software.',
   'Sou técnico em Análise e Desenvolvimento de Sistemas e estou no 5º período de Engenharia da Computação. Aprendo construindo: cada projeto deste portfólio começou do zero e me obrigou a estudar o que eu ainda não sabia.',
   'Desenvolvo em pair programming com IA (Claude Code e Gemini). Meu papel: criar a ideia, entender a necessidade do usuário, definir os requisitos, revisar e testar o resultado. A IA acelera a escrita do código; a responsabilidade pelo que vai para o ar é minha.',
+  // 15/11/2026: o time passou a trabalhar em Scrum, com uma PO e QA que testa cada entrega antes do cliente.
+  'Trabalho em Scrum: backlog nas issues do GitHub, um painel por projeto com os testes de cada pessoa, Definição de Pronto e uma página de andamento verdadeira para cada cliente. Uma PO e QA testa cada entrega antes de ela chegar ao cliente.',
   'Fora do software, sou iniciante no universo maker: estudo impressão 3D pela Bambu Academy e modelagem no Fusion 360, e estou criando o 3DroneAssú, um hub de estudos que une impressão 3D, sistemas e drones.',
 ]
 
@@ -400,9 +402,10 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         titulo: 'dose-certa',
         repo: 'dose-certa',
         privado: false,
-        serve: 'Controle de estoque de bebidas para bares: cálculo de doses, contagem, cardápio para WhatsApp e relatórios.',
-        agora: 'Funciona no computador, sem internet.',
-        proximo: 'Tirar o banco de exemplo do repositório e gerar o APK.',
+        // 15/11/2026: a regra da balança virou a fonte única; a mesma conta vai para o módulo Contagem do Sofi OS.
+        serve: 'Controle de estoque de bebidas para bares e adegas: conta as doses pelo peso da garrafa na balança, registra a venda e mostra um relatório do dia.',
+        agora: 'Funciona no computador, sem internet; regra da balança documentada com casos de teste.',
+        proximo: 'Tirar o banco de exemplo do repositório, criar a tela da balança e gerar o APK. A mesma regra vira um módulo do SoFi OS.',
       },
     ],
   },
