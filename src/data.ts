@@ -4,7 +4,8 @@
 export const perfil = {
   nome: 'Gleyson Atanazio',
   titulo: 'Desenvolvedor Full Stack Júnior · Implantação de Software',
-  local: 'Igarassu, PE · presencial, híbrido ou remoto',
+  // 09/12/2026: busco só vagas 100% remotas, por isso o topo diz apenas "remoto".
+  local: 'Igarassu, PE · remoto',
   resumo:
     'Mais de 14 anos levando tecnologia para o dia a dia de negócios reais. Hoje aprendo construindo: SaaS para artes marciais, educação e pequenos negócios, do banco de dados à tela.',
   email: 'gleysonasilva@gmail.com',
@@ -18,8 +19,8 @@ export const perfil = {
 
 export const sobre = [
   'Tenho mais de 14 anos em suporte B2B, infraestrutura e implantação de sistemas: suporte ao NCR Colibri, onboarding em food service e, no Grupo Boticário, implantação e sustentação de mais de 4.500 PDVs em franquias, incluindo migrações de dados de sistemas legados.',
-  // Trabalho atual (desde out/2026): o olhar de implantação aplicado ao estoque.
-  'Hoje sou Auxiliar de Estoque na Gaúcho Parafusos, em Igarassu: organizo o estoque e o cadastro de produtos e ajudo a implantar processos e rotinas no setor. É o mesmo trabalho de implantação que fiz por 14 anos, agora no chão do armazém, e ele alimenta direto o que construo em software.',
+  // Experiência de out a nov/2026 (saída em 30/11/2026): o olhar de implantação aplicado ao estoque.
+  'De outubro a novembro de 2026 fui Auxiliar de Estoque na Gaúcho Parafusos, em Igarassu: organizei o estoque central e o setor de recebimento de mercadorias, fiz o diagnóstico e o plano do inventário e treinei a equipe para contar o estoque pelo celular. Foi o mesmo trabalho de implantação que fiz por 14 anos, agora no chão do armazém. Hoje me dedico ao desenvolvimento e busco minha primeira vaga na área.',
   'Sou técnico em Análise e Desenvolvimento de Sistemas e estou no 5º período de Engenharia da Computação. Aprendo construindo: cada projeto deste portfólio começou do zero e me obrigou a estudar o que eu ainda não sabia.',
   'Desenvolvo em pair programming com IA (Claude Code e Gemini). Meu papel: criar a ideia, entender a necessidade do usuário, definir os requisitos, revisar e testar o resultado. A IA acelera a escrita do código; a responsabilidade pelo que vai para o ar é minha.',
   // 15/11/2026: o time passou a trabalhar em Scrum, com uma PO e QA que testa cada entrega antes do cliente.
@@ -87,9 +88,9 @@ export const instituicoes: Instituicao[] = [
   {
     sigla: 'CBSA',
     nome: 'Confederação Brasileira de Sambo',
-    // Situação de 24/10/2026: portal em produção e painel novo em Laravel em construção.
+    // Situação de 09/12/2026: portal em produção e painel novo em Laravel publicado.
     trabalho:
-      'Portal em produção com SEO, mobile first e acessibilidade (contraste AA, menus pelo teclado, leitor de tela), tradução em vários idiomas e imagens otimizadas (de 13,9 MB para 5,6 MB). Em construção: o novo painel administrativo em Laravel, com login protegido contra tentativas repetidas, usuários, papéis e permissões, federações, notícias com editor de blocos e versões, e galeria de fotos com regras da LGPD.',
+      'Portal em produção com SEO, mobile first e acessibilidade (contraste AA, menus pelo teclado, leitor de tela), tradução em vários idiomas e imagens otimizadas (de 13,9 MB para 5,6 MB). Publicado: o novo painel administrativo em Laravel, com login protegido contra tentativas repetidas, usuários, papéis e permissões, federações, notícias com editor de blocos e versões, e galeria de fotos com regras da LGPD.',
     stack: ['PHP 8', 'Laravel 13', 'MySQL', 'GitHub Actions'],
     site: 'https://www.sambocbsa.com.br/',
   },
@@ -103,13 +104,14 @@ export const instituicoes: Instituicao[] = [
     site: 'https://ib-to.org',
   },
   {
-    // Cliente ainda sem autorização para aparecer pelo nome; por isso não há sigla nem site.
-    sigla: 'Cursos de drone',
-    nome: 'Plataforma de um instrutor de drones táticos',
+    // 09/12/2026: site no ar com domínio próprio; o Gleyson liberou o nome e o link.
+    sigla: 'Ragnar Ukraine Course',
+    nome: 'Plataforma de cursos de um instrutor de drones táticos',
     trabalho:
-      // Situação de 03/11/2026: telas públicas e painel de cursos prontos para demonstração; a publicação depende da hospedagem.
-      'Projeto iniciado em out/2026: avaliação de segurança, LGPD e acessibilidade da maquete feita pelo cliente no Google AI Studio, roteiro em fases e plataforma em Laravel 13 + React, com papéis de aluno, instrutor e administrador no servidor, páginas Sobre e Cursos, painel de cursos e versão que abre sem internet. Próximas fases: módulos e aulas em vídeo, pagamento confirmado pelo servidor e publicação.',
+      // Situação de 08/12/2026 (versão 0.66.0, ver as notas da versão no próprio site).
+      'Projeto iniciado em out/2026 a partir da maquete do cliente no Google AI Studio. Hoje está no ar: vitrine de cursos online, presenciais e mistos, cadastro a partir do curso, Pix confirmado pelo PagBank que libera o curso sozinho, videoaulas, painel do instrutor com alunos, financeiro e chamados, lista da turma em PDF, botão de Libras, manual de ajuda e notas da versão públicas.',
     stack: ['Laravel 13', 'React', 'TypeScript', 'MySQL'],
+    site: 'https://ragnarukrainecourse.com.br/',
   },
   {
     sigla: 'Takimura Fight',
@@ -121,7 +123,8 @@ export const instituicoes: Instituicao[] = [
   {
     sigla: 'COBRAM',
     nome: 'Confederação Brasileira de Artes Marciais',
-    trabalho: 'Desenvolvedor Web da diretoria administrativa: apoio técnico, presença digital e análise de qualidade (QA) do site.',
+    // 09/12/2026: começou a validação do site (conferir cada página antes de mudar).
+    trabalho: 'Desenvolvedor Web da diretoria administrativa: apoio técnico, presença digital e análise de qualidade (QA) do site. Em dez/2026 comecei a validação do site.',
     stack: ['Desenvolvimento web', 'QA'],
     site: 'https://cobram.org/',
   },
@@ -259,8 +262,10 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         titulo: 'Contador de estoque',
         privado: true,
         serve: 'App de celular para contar estoque lendo o código de barras e exportar no formato que o sistema da loja pede.',
-        agora: 'Só o plano escrito; ainda não tem código.',
-        proximo: 'Começar a construção depois do piloto da loja.',
+        // 09/12/2026: a contagem feita no estoque da Gaúcho virou a base deste app, junto com a regra do dose-certa.
+        agora: 'Só o plano escrito, com o diagnóstico de um inventário real de mais de 31 mil produtos; ainda não tem código.',
+        // 09/12/2026: o app nasce junto com o dose-certa (mesma ideia de contar pelo celular).
+        proximo: 'Construir o app junto com o dose-certa, usando o inventário da Gaúcho como caso real.',
       },
     ],
   },
@@ -289,15 +294,17 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         titulo: 'CBSA · portal e painel',
         privado: true,
         serve: 'Portal da Confederação Brasileira de Sambo e o novo painel administrativo em Laravel.',
-        agora: 'Portal em produção; painel em construção.',
-        proximo: 'Continuar o painel depois da liberação do jurídico.',
+        // 09/12/2026: o painel novo foi publicado.
+        agora: 'Portal e painel novo em produção.',
+        proximo: 'Acompanhar o uso do painel e ajustar o que a confederação pedir.',
       },
       {
         titulo: 'Plataforma de cursos de drones',
         privado: true,
         serve: 'Plataforma de cursos de um instrutor de drones táticos, feita a partir da maquete do cliente.',
-        agora: 'Telas públicas e painel de cursos prontos para demonstração.',
-        proximo: 'Definir a hospedagem e publicar.',
+        // 09/12/2026: publicada em ragnarukrainecourse.com.br.
+        agora: 'No ar, versão 0.66 (08/12/2026), com Pix, videoaulas e painel do instrutor.',
+        proximo: 'Seguir os pedidos do instrutor, versão por versão.',
       },
       {
         titulo: 'Landing page de uma equipe de lutas',
@@ -437,13 +444,15 @@ export type Experiencia = {
 
 export const experiencias: Experiencia[] = [
   {
-    // Emprego atual, com carteira assinada desde out/2026.
-    // Projeto de organização e inventário iniciado em 05/11/2026; resultados finais a registrar após 30/12/2026.
+    // Emprego com carteira assinada de out/2026 até a saída em 30/11/2026.
+    // O inventário ficou parado de propósito: a ideia é virar um app de contagem junto com o dose-certa.
     cargo: 'Auxiliar de Estoque',
     empresa: 'Gaúcho Parafusos e Ferramentas · Igarassu, PE',
-    periodo: 'out/2026 – atual',
+    periodo: 'out/2026 – nov/2026',
     itens: [
-      'Projeto de organização e inventário do estoque (em andamento): arrumar, guardar em local seguro, sanear o cadastro e contar mais de 31 mil produtos ativos, com entrega do estoque corrigido à contabilidade até 30/12/2026',
+      'Organização do estoque central e do setor de recebimento de mercadorias',
+      'Projeto de inventário de mais de 31 mil produtos ativos: fiz o diagnóstico e o plano e deixei a contagem com a equipe',
+      'Treinamento da equipe no app de consulta de preço usado na contagem do estoque pelo celular',
       'Diagnóstico com dados do ERP (leitura autorizada do banco): saldos negativos, cadastros repetidos e produtos sem grupo, priorizando os itens que mais vendem',
       'Plano em 9 sprints semanais com Scrum: daily de 15 minutos, definição de pronto em cada tarefa e review e retrospectiva aos sábados',
       'Rotina do setor com horários e metas diárias, reposição por setor combinada com a equipe de vendas e painel compartilhado com a equipe',
