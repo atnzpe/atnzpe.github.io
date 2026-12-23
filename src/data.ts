@@ -22,7 +22,7 @@ export const sobre = [
   'Tenho mais de 14 anos em suporte B2B, infraestrutura e implantação de sistemas: suporte ao NCR Colibri, onboarding em food service e, no Grupo Boticário, implantação e sustentação de mais de 4.500 PDVs em franquias, incluindo migrações de dados de sistemas legados.',
   // Experiência de out a nov/2026 (saída em 30/11/2026): o olhar de implantação aplicado ao estoque.
   'De outubro a novembro de 2026 fui Auxiliar de Estoque na Gaúcho Parafusos, em Igarassu: organizei o estoque central e o setor de recebimento de mercadorias, fiz o diagnóstico e o plano do inventário e treinei a equipe para contar o estoque pelo celular. Foi o mesmo trabalho de implantação que fiz por 14 anos, agora no chão do armazém. Hoje me dedico ao desenvolvimento e busco minha primeira vaga na área.',
-  'Sou técnico em Análise e Desenvolvimento de Sistemas e estudante de Engenharia de Software. Levo para os projetos o que estudo no curso: levantamento de requisitos, modelagem de dados, arquitetura, testes e processos ágeis. Aprendo construindo: cada projeto deste portfólio começou do zero e me obrigou a estudar o que eu ainda não sabia.',
+  'Sou técnico em Análise e Desenvolvimento de Sistemas e estou cursando Engenharia de Software (migrei de Engenharia da Computação em dez. 2026; o aproveitamento das disciplinas está em análise). Levo para os projetos o que estudo no curso: levantamento de requisitos, modelagem de dados, arquitetura, testes e processos ágeis. Aprendo construindo: cada projeto deste portfólio começou do zero e me obrigou a estudar o que eu ainda não sabia.',
   'Desenvolvo em pair programming com IA (Claude Code e Gemini). Meu papel: criar a ideia, entender a necessidade do usuário, definir os requisitos, revisar e testar o resultado. A IA acelera a escrita do código; a responsabilidade pelo que vai para o ar é minha.',
   // 15/11/2026: o time passou a trabalhar em Scrum, com uma PO e QA que testa cada entrega antes do cliente.
   'Trabalho em Scrum: backlog nas issues do GitHub, um painel por projeto com os testes de cada pessoa, Definição de Pronto e uma página de andamento verdadeira para cada cliente. Uma PO e QA testa cada entrega antes de ela chegar ao cliente.',
@@ -509,7 +509,8 @@ export const experiencias: Experiencia[] = [
 ]
 
 export const formacao = [
-  { curso: 'Engenharia de Software', instituicao: 'Descomplica Faculdade Digital', status: '2024 – 2027 · em andamento' },
+  // Dez/2026: trocou Engenharia da Computação por Engenharia de Software; período e conclusão dependem do aproveitamento de estudos (em análise).
+  { curso: 'Engenharia de Software', instituicao: 'Descomplica Faculdade Digital', status: 'em andamento · aproveitamento de disciplinas em análise' },
   { curso: 'Técnico em Análise e Desenvolvimento de Sistemas', instituicao: 'ETE Jurandir Bezerra Lins', status: '2021 – 2022' },
   { curso: 'Aceleração de Carreira em Design Orientado a Dados', instituicao: 'CESAR School', status: '2025' },
   { curso: 'Eletricista Industrial (FIC), com Petrobras e FAIFSul', instituicao: 'IFPE Campus Igarassu', status: '2026 – 2027 · em andamento' },
