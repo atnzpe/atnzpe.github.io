@@ -75,6 +75,23 @@ export const produtos: Produto[] = [
     // Em 03/11/2026 há um ambiente de teste no ar para uma loja de celulares; o delivery ainda é planejamento.
     status: 'Em desenvolvimento · loja de celulares em teste',
   },
+  {
+    // 24/12/2026: os projetos de oficina viraram um app único, com nome e modelo de cobrança próprios.
+    nome: 'Lagartixa de Fogo',
+    emoji: '🦎',
+    resumo:
+      'App de oficina para carro, moto e veículos elétricos, no celular e sem internet: ordem de serviço, orçamento, estoque, agenda com lembrete de manutenção e diagnóstico de elétricos. Plano grátis com 12 OS por mês.',
+    destaques: [
+      'Cadastros de clientes, veículos, peças, mecânicos e serviços com kit de peças',
+      'Entrada de peças em lote com histórico de movimentação',
+      'Base de diagnóstico de elétricos com 205 fichas, códigos de erro do display e conectores',
+      'Funciona sem internet (SQLite no próprio aparelho)',
+      'Liberação do plano pago por código com assinatura digital, sem servidor',
+    ],
+    stack: ['Python', 'Flet', 'SQLite', 'MVVM'],
+    // 24/12/2026: fundação pronta; OS, cobrança e APK são as próximas fases.
+    status: 'Em construção · cadastros prontos; ordem de serviço e app Android em seguida',
+  },
 ]
 
 export type Instituicao = {
@@ -109,7 +126,7 @@ export const instituicoes: Instituicao[] = [
     sigla: 'Ragnar Ukraine Course',
     nome: 'Plataforma de cursos de um instrutor de drones táticos',
     trabalho:
-      // Situação de 08/12/2026 (versão 0.66.0, ver as notas da versão no próprio site).
+      // Situação de 21/12/2026 (versão 0.78.0, ver as notas da versão no próprio site).
       'Projeto iniciado em out/2026 a partir da maquete do cliente no Google AI Studio. Hoje está no ar: vitrine de cursos online, presenciais e mistos, cadastro a partir do curso, Pix confirmado pelo PagBank que libera o curso sozinho, videoaulas, painel do instrutor com alunos, financeiro e chamados, lista da turma em PDF, botão de Libras, manual de ajuda e notas da versão públicas.',
     stack: ['Laravel 13', 'React', 'TypeScript', 'MySQL'],
     site: 'https://ragnarukrainecourse.com.br/',
@@ -202,12 +219,11 @@ export const codigoAberto: Repo[] = [
   { nome: 'krav_maga_analyzer', descricao: 'Compara o vídeo do aluno com o do mestre e dá uma pontuação ao movimento.', stack: ['Python'] },
   { nome: 'quiz_sfpc', descricao: 'Simulado para a certificação Scrum Foundation (SFPC).', stack: ['Python', 'Flet'] },
   { nome: 'app-receitas', descricao: 'App de receitas offline-first em arquitetura MVVM.', stack: ['Python', 'Flet', 'SQLite'] },
-  { nome: 'app_oficina_mecanica', descricao: 'Ordens de serviço, clientes, veículos e peças para oficinas.', stack: ['Python', 'Flet'] },
   { nome: 'DojoManager-Comercial', descricao: 'Primeira versão do Dojo Manager, sem custo de servidor.', stack: ['Google Apps Script'] },
 ]
 
 // ---------------------------------------------------------------------------
-// MAPA DE TODOS OS PROJETOS (situação de 15/11/2026)
+// MAPA DE TODOS OS PROJETOS (situação de 24/12/2026)
 // Mostra cada repositório do GitHub em três frases: para que serve, onde estamos
 // e para onde vamos. Regra de privacidade (LGPD e combinado com os clientes):
 // repositório privado aparece SEM o nome do cliente e SEM link, só com uma
@@ -252,12 +268,12 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         proximo: 'Primeiro piloto e, depois, abrir o código.',
       },
       {
-        titulo: 'Módulo de oficina',
+        // 24/12/2026: o módulo de oficina e os apps de oficina em Flet viraram um app único.
+        titulo: 'Lagartixa de Fogo',
         privado: true,
-        serve: 'Diagnóstico guiado para oficinas de bicicleta, patinete e scooter elétrica, do sintoma ao teste certo.',
-        // Situação de 15/11/2026: base de conhecimento transcrita e protótipo da consulta; piloto combinado (cliente sem nome, LGPD).
-        agora: 'Base de conhecimento com 205 fichas transcritas e protótipo da consulta, que funciona sem internet. Piloto combinado com uma rede de lojas de bicicleta.',
-        proximo: 'Revisão das fichas pelo autor e o módulo dentro do SoFi OS, com agendamento e orçamento.',
+        serve: 'App de oficina para carro, moto e veículos elétricos: OS, orçamento, estoque, agenda com lembrete de manutenção e diagnóstico de elétricos, sem internet.',
+        agora: 'Repositório único criado em 24/12/2026, juntando cinco projetos: cadastros e estoque funcionando no computador e 205 fichas de diagnóstico prontas.',
+        proximo: 'Ordem de serviço com PDF e WhatsApp, plano pago por código, app Android e piloto com uma rede de lojas de bicicleta.',
       },
       {
         titulo: 'Contador de estoque',
@@ -303,8 +319,8 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         titulo: 'Plataforma de cursos de drones',
         privado: true,
         serve: 'Plataforma de cursos de um instrutor de drones táticos, feita a partir da maquete do cliente.',
-        // 09/12/2026: publicada em ragnarukrainecourse.com.br.
-        agora: 'No ar, versão 0.66 (08/12/2026), com Pix, videoaulas e painel do instrutor.',
+        // 21/12/2026: versões 0.77 e 0.78 publicadas em ragnarukrainecourse.com.br.
+        agora: 'No ar, versão 0.78 (21/12/2026), com Pix, videoaulas e painel do instrutor.',
         proximo: 'Seguir os pedidos do instrutor, versão por versão.',
       },
       {
@@ -315,11 +331,11 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         proximo: 'Receber os dados do Dojo Manager quando o piloto começar.',
       },
       {
-        // 15/11/2026: entrou o quarto cliente, uma rede de lojas de bicicleta (piloto do módulo de oficina).
-        titulo: 'Clientes do SoFi OS (4 repositórios sem código)',
+        // 23/12/2026: entrou o quinto cliente, um salão de tranças.
+        titulo: 'Clientes do SoFi OS (5 repositórios sem código)',
         privado: true,
-        serve: 'Guardam só o combinado com cada cliente (escopo, marca e pedidos): uma loja de celulares, um restaurante, um comércio com entregas e uma rede de lojas de bicicleta.',
-        agora: 'Loja com ambiente de teste no ar; os outros três em levantamento do que precisam.',
+        serve: 'Guardam só o combinado com cada cliente (escopo, marca e pedidos): uma loja de celulares, um restaurante, um comércio com entregas, uma rede de lojas de bicicleta e um salão de tranças.',
+        agora: 'Loja com ambiente de teste no ar; os outros quatro em levantamento do que precisam.',
         proximo: 'Teste com a loja; depois, a venda no balcão do restaurante e a primeira loja de bicicleta.',
       },
     ],
@@ -361,12 +377,12 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         proximo: 'Fica como referência.',
       },
       {
+        // 24/12/2026: sem link até a limpeza do repositório antigo (issue #8 do Lagartixa de Fogo).
         titulo: 'Apps de oficina mecânica',
-        repo: 'app_oficina_mecanica',
         privado: false,
-        serve: 'Clientes, veículos, peças, orçamento e ordem de serviço, em Python + Flet (há também versões privadas antigas).',
-        agora: 'Parados; as ideias de ordem de serviço vão para o módulo de oficina.',
-        proximo: 'Fica como referência.',
+        serve: 'Clientes, veículos, peças, orçamento e ordem de serviço, em Python + Flet (2024 e 2025).',
+        agora: 'Encerrados; o código virou a base do Lagartixa de Fogo.',
+        proximo: 'Fica como histórico.',
       },
       {
         titulo: 'App para uma federação de artes marciais',
@@ -464,14 +480,15 @@ export const experiencias: Experiencia[] = [
     empresa: 'Projetos próprios, clientes e trabalho voluntário',
     periodo: '2024 – atual',
     itens: [
-      'Criação do Dojo Manager e do SoFi OS, do modelo de dados à interface',
+      'Criação do Dojo Manager, do SoFi OS e do Lagartixa de Fogo, do modelo de dados à interface',
       'Plataformas em Laravel + React para o IBTO e para um instrutor de drones táticos',
       'Portal e novo painel em Laravel para a CBSA; trabalho para Takimura Fight e COBRAM',
     ],
   },
   {
+    // 24/12/2026: empregador oficial (carteira de trabalho) é a POS Cash, alocado no Grupo Boticário.
     cargo: 'Assistente de Implantação de Software',
-    empresa: 'Grupo Boticário · remoto',
+    empresa: 'POS Cash, alocado no Grupo Boticário · remoto',
     periodo: 'mai/2022 – mai/2026',
     itens: [
       'Sustentação e implantação em escala: mais de 4.500 PDVs e soluções de back-office em franquias',
