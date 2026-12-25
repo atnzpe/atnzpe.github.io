@@ -6,7 +6,8 @@ export const perfil = {
   // 10/12/2026: troquei Engenharia da Computação por Engenharia de Software; o título destaca o curso.
   titulo: 'Desenvolvedor Full Stack Júnior · Estudante de Engenharia de Software',
   // 09/12/2026: busco só vagas 100% remotas, por isso o topo diz apenas "remoto".
-  local: 'Igarassu, PE · remoto',
+  // Texto do topo: país e modo de trabalho.
+  local: 'Brazil · remoto',
   resumo:
     'Mais de 14 anos levando tecnologia para o dia a dia de negócios reais. Hoje curso Engenharia de Software e aprendo construindo: SaaS para artes marciais, educação e pequenos negócios, do banco de dados à tela.',
   email: 'gleysonasilva@gmail.com',
@@ -21,7 +22,7 @@ export const perfil = {
 export const sobre = [
   'Tenho mais de 14 anos em suporte B2B, infraestrutura e implantação de sistemas: suporte ao NCR Colibri, onboarding em food service e, no Grupo Boticário, implantação e sustentação de mais de 4.500 PDVs em franquias, incluindo migrações de dados de sistemas legados.',
   // Experiência de out a nov/2026 (saída em 30/11/2026): o olhar de implantação aplicado ao estoque.
-  'De outubro a novembro de 2026 fui Auxiliar de Estoque na Gaúcho Parafusos, em Igarassu: organizei o estoque central e o setor de recebimento de mercadorias, fiz o diagnóstico e o plano do inventário e treinei a equipe para contar o estoque pelo celular. Foi o mesmo trabalho de implantação que fiz por 14 anos, agora no chão do armazém. Hoje me dedico ao desenvolvimento e busco minha primeira vaga na área.',
+  'De outubro a novembro de 2026 fui Auxiliar de Estoque na Gaúcho Parafusos: organizei o estoque central e o setor de recebimento de mercadorias, fiz o diagnóstico e o plano do inventário e treinei a equipe para contar o estoque pelo celular. Foi o mesmo trabalho de implantação que fiz por 14 anos, agora no chão do armazém. Hoje me dedico ao desenvolvimento e busco minha primeira vaga na área.',
   'Sou técnico em Análise e Desenvolvimento de Sistemas e estou cursando Engenharia de Software (migrei de Engenharia da Computação em dez. 2026; o aproveitamento das disciplinas está em análise). Levo para os projetos o que estudo no curso: levantamento de requisitos, modelagem de dados, arquitetura, testes e processos ágeis. Aprendo construindo: cada projeto deste portfólio começou do zero e me obrigou a estudar o que eu ainda não sabia.',
   'Desenvolvo em pair programming com IA (Claude Code e Gemini). Meu papel: criar a ideia, entender a necessidade do usuário, definir os requisitos, revisar e testar o resultado. A IA acelera a escrita do código; a responsabilidade pelo que vai para o ar é minha.',
   // 15/11/2026: o time passou a trabalhar em Scrum, com uma PO e QA que testa cada entrega antes do cliente.
@@ -464,7 +465,7 @@ export const experiencias: Experiencia[] = [
     // Emprego com carteira assinada de out/2026 até a saída em 30/11/2026.
     // O inventário ficou parado de propósito: a ideia é virar um app de contagem junto com o dose-certa.
     cargo: 'Auxiliar de Estoque',
-    empresa: 'Gaúcho Parafusos e Ferramentas · Igarassu, PE',
+    empresa: 'Gaúcho Parafusos e Ferramentas',
     periodo: 'out/2026 – nov/2026',
     itens: [
       'Organização do estoque central e do setor de recebimento de mercadorias',
@@ -530,8 +531,9 @@ export const formacao = [
   { curso: 'Engenharia de Software', instituicao: 'Descomplica Faculdade Digital', status: 'em andamento · aproveitamento de disciplinas em análise' },
   { curso: 'Técnico em Análise e Desenvolvimento de Sistemas', instituicao: 'ETE Jurandir Bezerra Lins', status: '2021 – 2022' },
   { curso: 'Aceleração de Carreira em Design Orientado a Dados', instituicao: 'CESAR School', status: '2025' },
-  { curso: 'Eletricista Industrial (FIC), com Petrobras e FAIFSul', instituicao: 'IFPE Campus Igarassu', status: '2026 – 2027 · em andamento' },
-  { curso: 'Metrologia Dimensional', instituicao: 'IFOPI Igarassu', status: '2026' },
+  // Cursos de qualificação: nome, instituição e período.
+  { curso: 'Eletricista Industrial (FIC), com Petrobras e FAIFSul', instituicao: 'Instituto Federal', status: '2026 – 2027 · em andamento' },
+  { curso: 'Metrologia Dimensional', instituicao: 'IFOPI', status: '2026' },
 ]
 
 export const certificacoes = [
