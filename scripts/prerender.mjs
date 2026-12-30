@@ -1,12 +1,12 @@
-// Pós-build: injeta o HTML renderizado no index.html e gera sitemap.xml, llms.txt e
-// llms-full.txt a partir de src/data.ts, para que tudo fique sempre em sincronia.
+// Pós-build: injeta o HTML renderizado no index.html e gera sitemap.xml, llms.txt,
+// llms-full.txt e projetos.json a partir de src/data.ts, para que tudo fique sempre em sincronia.
 import { readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
 const URL_SITE = 'https://atnzpe.github.io/'
 const ssr = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
-const { render, dados } = ssr
+const { render, dados, projetosPublicos, projetosIncompletos } = ssr
 const { perfil, sobre, produtos, instituicoes, codigoAberto, depoimentos, experiencias, formacao, estudosAtuais, certificacoes, stack } = dados
 
 const indexPath = resolve('dist/index.html')
@@ -71,5 +71,15 @@ ${stack.map((g) => `- ${g.grupo}: ${g.itens.join(', ')}`).join('\n')}
 `
 writeFileSync(resolve('dist/llms-full.txt'), llmsFull)
 
+// projetos.json: lista que outros sites podem ler. "versao" muda só se o formato das fichas mudar;
+// "atualizadoEm" é o dia do build. O "2" deixa o arquivo com recuo, fácil de ler.
+writeFileSync(
+  resolve('dist/projetos.json'),
+  JSON.stringify({ versao: 1, atualizadoEm: hoje, projetos: projetosPublicos }, null, 2) + '\n',
+)
+console.log(`projetos.json: ${projetosPublicos.length} projetos gravados`)
+// Se alguma ficha está incompleta, avisa quais são; se todas estão completas, não mostra nada.
+if (projetosIncompletos.length > 0) console.warn(`projetos.json: falta completar ${projetosIncompletos.join(', ')}`)
+
 rmSync(resolve('dist-ssr'), { recursive: true, force: true })
-console.log('prerender: index.html, sitemap.xml, llms.txt e llms-full.txt gerados')
+console.log('prerender: index.html, sitemap.xml, llms.txt, llms-full.txt e projetos.json gerados')

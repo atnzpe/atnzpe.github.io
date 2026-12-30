@@ -7,6 +7,7 @@ Feito com React, TypeScript, Vite e Tailwind CSS. O deploy é automático: cada 
 ## O que o site entrega
 
 - **SEO e IA:** HTML pré-renderizado no build (conteúdo legível sem JavaScript), JSON-LD `Person`, Open Graph com imagem, `sitemap.xml`, `robots.txt`, `llms.txt` e `llms-full.txt` gerados a partir de `src/data.ts`.
+- **Lista para outros sites:** `projetos.json`, gerado no build por `src/projetosPublicos.ts`.
 - **Offline first:** service worker (`public/sw.js`) e manifesto de app instalável.
 - **Acessibilidade:** VLibras, link para pular ao conteúdo, foco visível, menu acessível no celular, `prefers-reduced-motion` e tema claro/escuro automático.
 - **Currículo:** `public/curriculo-gleyson-atanazio.pdf`, gerado a partir de `curriculo/curriculo.html` (abra no Chrome e salve como PDF para atualizar).
