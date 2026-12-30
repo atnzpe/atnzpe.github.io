@@ -12,3 +12,5 @@ export function render() {
 }
 
 export * as dados from './data'
+// Lista de projetos que o build grava em projetos.json (e os códigos das fichas incompletas).
+export { projetosPublicos, projetosIncompletos } from './projetosPublicos'

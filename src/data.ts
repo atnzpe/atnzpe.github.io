@@ -121,7 +121,8 @@ export const instituicoes: Instituicao[] = [
     nome: 'Plataforma de cursos de um instrutor de drones táticos',
     trabalho:
       // Situação de 28/12/2026 (versão 0.86.0, ver as notas da versão no próprio site).
-      'Projeto iniciado em out/2026 a partir da maquete do cliente no Google AI Studio. Hoje está no ar: vitrine de cursos online, presenciais e mistos, cadastro a partir do curso, Pix confirmado pelo PagBank que libera o curso sozinho, videoaulas, painel do instrutor com alunos, financeiro e chat de atendimento, desconto por curso, lista da turma em PDF, botão de Libras, manual de ajuda e notas da versão públicas.',
+      // 30/12/2026: é projeto de apoio, sem cobrança; por isso o texto não fala em cliente.
+      'Projeto de apoio, sem cobrança, iniciado em out/2026 a partir da maquete do instrutor no Google AI Studio. Hoje está no ar: vitrine de cursos online, presenciais e mistos, cadastro a partir do curso, Pix confirmado pelo PagBank que libera o curso sozinho, videoaulas, painel do instrutor com alunos, financeiro e chat de atendimento, desconto por curso, lista da turma em PDF, botão de Libras, manual de ajuda e notas da versão públicas.',
     stack: ['Laravel 13', 'React', 'TypeScript', 'MySQL'],
     site: 'https://ragnarukrainecourse.com.br/',
   },
@@ -306,7 +307,7 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
       {
         titulo: 'Plataforma de cursos de drones',
         privado: true,
-        serve: 'Plataforma de cursos de um instrutor de drones táticos, feita a partir da maquete do cliente.',
+        serve: 'Plataforma de cursos de um instrutor de drones táticos, feita a partir da maquete do instrutor. Projeto de apoio, sem cobrança.',
         // 28/12/2026: versão 0.86.0 publicada em ragnarukrainecourse.com.br.
         agora: 'No ar, versão 0.86 (28/12/2026), com Pix, videoaulas, financeiro e painel do instrutor.',
         proximo: 'Esperar o teste do instrutor nos pedidos já entregues.',
