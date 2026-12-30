@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/data.ts","./src/entry-server.tsx","./src/main.tsx","./src/projetospublicos.ts","./vite.config.ts"],"version":"5.9.3"}
+{"root":["./src/acessibilidade.tsx","./src/app.tsx","./src/data.ts","./src/entry-server.tsx","./src/main.tsx","./src/projetospublicos.ts","./vite.config.ts"],"version":"5.9.3"}

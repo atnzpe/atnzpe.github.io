@@ -7,7 +7,7 @@ import { resolve } from 'node:path'
 const URL_SITE = 'https://atnzpe.github.io/'
 const ssr = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
 const { render, dados, projetosPublicos, projetosIncompletos } = ssr
-const { perfil, sobre, produtos, instituicoes, codigoAberto, depoimentos, experiencias, formacao, estudosAtuais, certificacoes, stack } = dados
+const { perfil, situacao, enderecoRepo, sobre, produtos, instituicoes, codigoAberto, depoimentos, experiencias, formacao, estudosAtuais, certificacoes, stack } = dados
 
 const indexPath = resolve('dist/index.html')
 const html = readFileSync(indexPath, 'utf8')
@@ -27,11 +27,14 @@ writeFileSync(
 
 const llms = `# ${perfil.nome}
 
-> ${perfil.titulo}. ${perfil.local}. ${perfil.resumo}
+> ${perfil.titulo}. ${perfil.local}. ${perfil.busca} ${perfil.resumo}
 
 Contato: ${perfil.email} · LinkedIn: ${perfil.linkedin} · GitHub: ${perfil.github}
 Currículo em PDF: ${URL_SITE}curriculo-gleyson-atanazio.pdf
 Versão completa para IAs: ${URL_SITE}llms-full.txt
+
+## Situação atual
+${situacao.map((s) => `- ${s.titulo}: ${s.texto}`).join('\n')}
 
 ## Produtos próprios
 ${produtos.map((p) => `- ${p.nome} (${p.status}): ${p.resumo} Stack: ${p.stack.join(', ')}.`).join('\n')}
@@ -40,7 +43,7 @@ ${produtos.map((p) => `- ${p.nome} (${p.status}): ${p.resumo} Stack: ${p.stack.j
 ${instituicoes.map((i) => `- ${i.sigla} · ${i.nome}: ${i.trabalho}${i.site ? ` Site: ${i.site}` : ''}`).join('\n')}
 
 ## Código aberto
-${codigoAberto.map((r) => `- [${r.nome}](${perfil.github}/${r.nome}): ${r.descricao}`).join('\n')}
+${codigoAberto.map((r) => `- [${r.nome}](${enderecoRepo(r.nome)}): ${r.descricao}`).join('\n')}
 `
 writeFileSync(resolve('dist/llms.txt'), llms)
 
@@ -61,12 +64,12 @@ ${experiencias.map((e) => `### ${e.cargo} · ${e.empresa} (${e.periodo})\n${e.it
 ${formacao.map((f) => `- ${f.curso} · ${f.instituicao} (${f.status})`).join('\n')}
 
 ## Estudos em andamento
-${estudosAtuais.map((e) => `- ${e.nome} · ${e.onde} (${e.situacao})`).join('\n')}
+${estudosAtuais.map((e) => `- ${e.nome} · ${e.onde} (${e.fase.toLowerCase()}: ${e.situacao})`).join('\n')}
 
 ## Certificações
 ${certificacoes.map((c) => `- ${c.nome} · ${c.emissor}`).join('\n')}
 
-## Stack
+## Ferramentas
 ${stack.map((g) => `- ${g.grupo}: ${g.itens.join(', ')}`).join('\n')}
 `
 writeFileSync(resolve('dist/llms-full.txt'), llmsFull)

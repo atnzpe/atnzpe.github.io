@@ -12,6 +12,8 @@
   --muted: #475569;
   --accent: #c2410c;
   --accent-soft: #ffedd5;
+  /* Cor do texto que fica em cima do laranja (botões cheios). */
+  --on-accent: #ffffff;
   color-scheme: light;
 }
 
@@ -24,6 +26,7 @@
     --muted: #94a3b8;
     --accent: #fb923c;
     --accent-soft: #2a1a10;
+    --on-accent: #020617;
     color-scheme: dark;
   }
 }
@@ -39,8 +42,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Contorno que mostra onde o teclado está; inclui os blocos que abrem e as caixas de marcar. */
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
@@ -50,4 +56,37 @@ button:focus-visible {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ---- Ajustes do painel de acessibilidade (ver src/Acessibilidade.tsx) ---- */
+
+/* Alto contraste: fundo preto, texto branco e destaque amarelo, no tema claro e no escuro. */
+:root[data-contraste] {
+  --bg: #000000;
+  --surface: #000000;
+  --border: #ffffff;
+  --text: #ffffff;
+  --muted: #ffffff;
+  --accent: #ffe600;
+  --accent-soft: #000000;
+  --on-accent: #000000;
+  color-scheme: dark;
+}
+
+/* Mais espaço: medidas do critério 1.4.12 da WCAG, o guia internacional de acessibilidade. */
+:root[data-espacamento] body * {
+  line-height: 1.8;
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+}
+
+/* Links sempre sublinhados, para não depender só da cor. */
+:root[data-links] a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Menos movimento: a página pula direto para a seção, sem deslizar. */
+:root[data-movimento] {
+  scroll-behavior: auto;
 }

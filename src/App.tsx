@@ -1,28 +1,35 @@
 import { useState, type ReactNode } from 'react'
+import { Acessibilidade } from './Acessibilidade'
 import {
   certificacoes,
   codigoAberto,
   depoimentos,
+  enderecoRepo,
   estudos,
   estudosAtuais,
   experiencias,
   formacao,
   instituicoes,
   mapaProjetos,
+  numeros,
   perfil,
   produtos,
+  situacao,
   sobre,
+  sobreCurto,
   stack,
+  type Depoimento,
+  type Experiencia,
 } from './data'
 
+// Itens do menu, na mesma ordem das seções da página.
 const navegacao = [
   { id: 'sobre', rotulo: 'Sobre' },
-  { id: 'produtos', rotulo: 'Produtos' },
-  { id: 'instituicoes', rotulo: 'Instituições' },
-  { id: 'depoimentos', rotulo: 'Depoimentos' },
-  // Atalho para o mapa com todos os repositórios (entrou em 14/11/2026).
-  { id: 'mapa', rotulo: 'Projetos' },
+  // Experiência vem logo depois do Sobre porque é o que o recrutador procura primeiro.
   { id: 'experiencia', rotulo: 'Experiência' },
+  { id: 'produtos', rotulo: 'Projetos' },
+  { id: 'depoimentos', rotulo: 'Recomendações' },
+  { id: 'formacao', rotulo: 'Formação' },
   { id: 'contato', rotulo: 'Contato' },
 ]
 
@@ -73,6 +80,98 @@ function LinkExterno({ href, children }: { href: string; children: ReactNode }) 
 
 const base = import.meta.env.BASE_URL
 
+// Assunto do e-mail que o botão "Deixe sua opinião" já deixa preenchido.
+const assuntoOpiniao = 'Minha opinião sobre o seu trabalho'
+// Modelo do e-mail. A última pergunta pede autorização: sem um "sim", a opinião não é publicada (LGPD).
+const modeloOpiniao = [
+  'Olá, Gleyson!',
+  '',
+  'Minha opinião:',
+  '',
+  'Meu nome e cargo ou empresa:',
+  'De onde nos conhecemos:',
+  'Autoriza publicar esta opinião, com o seu nome, no portfólio? (sim ou não):',
+].join('\r\n')
+// Endereço "mailto:" abre o programa de e-mail do visitante. encodeURIComponent troca espaços e acentos
+// por códigos que cabem num endereço. Nada é guardado no site.
+const linkOpiniao = `mailto:${perfil.email}?subject=${encodeURIComponent(assuntoOpiniao)}&body=${encodeURIComponent(modeloOpiniao)}`
+
+// Quantas recomendações aparecem sem precisar clicar.
+const DEPOIMENTOS_A_VISTA = 2
+// Quantos trabalhos aparecem sem clicar; os mais antigos ficam num bloco que abre.
+const EXPERIENCIAS_A_VISTA = 3
+
+// Cartão de uma recomendação. Argumento: d = a recomendação (nome, cargo, relação, texto e, se houver, foto e link).
+function CartaoDepoimento({ d }: { d: Depoimento }) {
+  return (
+    <figure
+      className="flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6"
+    >
+      <blockquote className="leading-relaxed">
+        <p>
+          <span aria-hidden="true" className="mr-1 text-2xl font-bold text-[var(--accent)]">
+            “
+          </span>
+          {d.texto}
+        </p>
+      </blockquote>
+      <figcaption className="mt-auto flex items-center gap-3 pt-5">
+        {d.foto ? (
+          <img
+            src={`${base}${d.foto}`}
+            alt=""
+            width={48}
+            height={48}
+            loading="lazy"
+            className="h-12 w-12 shrink-0 rounded-full object-cover"
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] font-bold text-[var(--accent)]"
+          >
+            {iniciais(d.nome)}
+          </span>
+        )}
+        <span>
+          <span className="block font-semibold">
+            {d.linkedin ? (
+              <LinkExterno href={d.linkedin}>
+                {d.nome}
+                <span className="sr-only"> no LinkedIn</span>
+              </LinkExterno>
+            ) : (
+              d.nome
+            )}
+          </span>
+          <span className="block text-sm text-[var(--muted)]">{d.cargo}</span>
+          <span className="block text-sm text-[var(--muted)]">{d.relacao}</span>
+        </span>
+      </figcaption>
+    </figure>
+  )
+}
+
+// Um trabalho na linha do tempo. Argumento: exp = o trabalho (cargo, empresa, período e o que foi feito).
+function ItemExperiencia({ exp }: { exp: Experiencia }) {
+  return (
+    <li className="relative">
+      <span
+        aria-hidden="true"
+        className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[var(--accent)] bg-[var(--bg)]"
+      />
+      <p className="text-sm text-[var(--muted)]">{exp.periodo}</p>
+      <h3 className="text-lg font-bold">{exp.cargo}</h3>
+      <p className="text-[var(--muted)]">{exp.empresa}</p>
+      <ul className="mt-2 list-disc space-y-1.5 pl-5 leading-relaxed">
+        {exp.itens.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </li>
+  )
+}
+
 export default function App() {
   const [menuAberto, setMenuAberto] = useState(false)
 
@@ -86,11 +185,11 @@ export default function App() {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur">
-        <nav aria-label="Principal" className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+        <nav aria-label="Principal" className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
           <a href="#topo" className="font-bold">
             Gleyson<span className="text-[var(--accent)]">.</span>
           </a>
-          <ul className="hidden gap-6 text-sm text-[var(--muted)] sm:flex">
+          <ul className="hidden flex-1 justify-end gap-5 text-sm text-[var(--muted)] lg:flex">
             {navegacao.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`} className="hover:text-[var(--text)]">
@@ -99,18 +198,22 @@ export default function App() {
               </li>
             ))}
           </ul>
+          {/* Botões à direita: Acessibilidade sempre; Menu só em telas menores. */}
+          <div className="flex flex-wrap items-center gap-2">
+          <Acessibilidade />
           <button
             type="button"
-            className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-sm font-semibold sm:hidden"
+            className="min-h-11 rounded-lg border border-[var(--border)] px-3 text-sm font-semibold lg:hidden"
             aria-expanded={menuAberto}
             aria-controls="menu-celular"
             onClick={() => setMenuAberto((aberto) => !aberto)}
           >
             {menuAberto ? 'Fechar' : 'Menu'}
           </button>
+          </div>
         </nav>
         {menuAberto && (
-          <ul id="menu-celular" className="border-t border-[var(--border)] px-4 py-2 sm:hidden">
+          <ul id="menu-celular" className="border-t border-[var(--border)] px-4 py-2 lg:hidden">
             {navegacao.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`} className="block py-3 text-base" onClick={() => setMenuAberto(false)}>
@@ -128,12 +231,16 @@ export default function App() {
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[var(--accent)]">{perfil.local}</p>
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">{perfil.nome}</h1>
           <p className="mt-3 text-xl text-[var(--muted)] sm:text-2xl">{perfil.titulo}</p>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed">{perfil.resumo}</p>
+          {/* Frase do que eu busco: fica em destaque, com uma barra laranja ao lado. */}
+          <p className="mt-6 max-w-2xl border-l-4 border-[var(--accent)] pl-4 text-lg font-semibold leading-relaxed sm:text-xl">
+            {perfil.busca}
+          </p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed">{perfil.resumo}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`${base}${perfil.curriculo}`}
               download
-              className="rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-white hover:opacity-90 dark:text-slate-950"
+              className="rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-[var(--on-accent)] hover:opacity-90"
             >
               Baixar currículo (PDF)
             </a>
@@ -172,12 +279,62 @@ export default function App() {
           )}
         </section>
 
+        {/* Três números em destaque: no celular um embaixo do outro; em telas maiores, lado a lado. */}
+        <ul aria-label="Minha trajetória em números" className="grid gap-4 sm:grid-cols-3">
+          {numeros.map((n) => (
+            <li key={n.valor} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <p className="text-3xl font-extrabold tracking-tight text-[var(--accent)]">{n.valor}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{n.texto}</p>
+            </li>
+          ))}
+        </ul>
+
         <Secao id="sobre" titulo="Sobre">
-          <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-[var(--muted)]">
-            {sobre.map((paragrafo) => (
+          {/* Resumo curto, sempre visível. */}
+          <div className="max-w-3xl space-y-4 text-lg leading-relaxed">
+            {sobreCurto.map((paragrafo) => (
               <p key={paragrafo}>{paragrafo}</p>
             ))}
           </div>
+
+          {/* Quadro com a situação atual: onde estou, o que já entrego e o que ainda desenvolvo. */}
+          <h3 className="mb-4 mt-10 text-xl font-bold">Minha situação hoje</h3>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {situacao.map((s) => (
+              <li key={s.titulo} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+                <p className="font-semibold text-[var(--accent)]">{s.titulo}</p>
+                <p className="mt-2 leading-relaxed">{s.texto}</p>
+              </li>
+            ))}
+          </ul>
+
+          {/* Texto completo: fechado por padrão, abre com um clique e funciona sem JavaScript. */}
+          <details className="mt-6 max-w-3xl">
+            <summary className="cursor-pointer py-2 font-semibold text-[var(--accent)]">Ler a história completa</summary>
+            <div className="mt-3 space-y-4 leading-relaxed text-[var(--muted)]">
+              {sobre.map((paragrafo) => (
+                <p key={paragrafo}>{paragrafo}</p>
+              ))}
+            </div>
+          </details>
+        </Secao>
+
+        {/* Experiência: do trabalho mais recente ao mais antigo. */}
+        <Secao id="experiencia" titulo="Experiência">
+          <ol className="relative space-y-8 border-l border-[var(--border)] pl-6">
+            {experiencias.slice(0, EXPERIENCIAS_A_VISTA).map((exp) => (
+              <ItemExperiencia key={exp.cargo + exp.periodo} exp={exp} />
+            ))}
+          </ol>
+          {/* Trabalhos mais antigos: continuam na página, mas só abrem com um clique. */}
+          <details className="mt-8">
+            <summary className="cursor-pointer py-2 font-semibold text-[var(--accent)]">Ver trabalhos anteriores</summary>
+            <ol className="relative mt-4 space-y-8 border-l border-[var(--border)] pl-6">
+              {experiencias.slice(EXPERIENCIAS_A_VISTA).map((exp) => (
+                <ItemExperiencia key={exp.cargo + exp.periodo} exp={exp} />
+              ))}
+            </ol>
+          </details>
         </Secao>
 
         <Secao id="produtos" titulo="Produtos próprios">
@@ -189,17 +346,20 @@ export default function App() {
                   {produto.nome}
                 </h3>
                 <p className="mt-1 text-sm font-medium text-[var(--accent)]">{produto.status}</p>
-                <p className="mt-4 leading-relaxed text-[var(--muted)]">{produto.resumo}</p>
-                <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
-                  {produto.destaques.map((destaque) => (
-                    <li key={destaque}>{destaque}</li>
-                  ))}
-                </ul>
-                <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                  {produto.stack.map((item) => (
-                    <Tag key={item}>{item}</Tag>
-                  ))}
-                </div>
+                {/* À vista, só a frase simples; a parte técnica abre com um clique. */}
+                <p className="mt-4 text-lg leading-relaxed">{produto.frase}</p>
+                <details className="mt-4">
+                  <summary className="cursor-pointer py-1 font-semibold text-[var(--accent)]">
+                    Ver detalhes técnicos<span className="sr-only"> do {produto.nome}</span>
+                  </summary>
+                  <p className="mt-2 leading-relaxed text-[var(--muted)]">{produto.resumo}</p>
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+                    {produto.destaques.map((destaque) => (
+                      <li key={destaque}>{destaque}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-sm text-[var(--muted)]">Feito com: {produto.stack.join(', ')}.</p>
+                </details>
               </Cartao>
             ))}
           </div>
@@ -211,15 +371,23 @@ export default function App() {
               <Cartao key={inst.sigla}>
                 <h3 className="text-lg font-bold">{inst.sigla}</h3>
                 {inst.nome !== inst.sigla && <p className="text-sm text-[var(--muted)]">{inst.nome}</p>}
-                <p className="mt-3 leading-relaxed">{inst.trabalho}</p>
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-                  <div className="flex flex-wrap gap-2">
-                    {inst.stack.map((item) => (
-                      <Tag key={item}>{item}</Tag>
-                    ))}
-                  </div>
-                  {inst.site && <LinkExterno href={inst.site}>Ver site ↗</LinkExterno>}
-                </div>
+                {/* Mesma ideia dos produtos: frase simples à vista e o que foi feito em "Ver o que eu fiz". */}
+                <p className="mt-3 text-lg leading-relaxed">{inst.frase}</p>
+                <details className="mt-3">
+                  <summary className="cursor-pointer py-1 font-semibold text-[var(--accent)]">
+                    Ver o que eu fiz<span className="sr-only"> em {inst.sigla}</span>
+                  </summary>
+                  <p className="mt-2 leading-relaxed text-[var(--muted)]">{inst.trabalho}</p>
+                  <p className="mt-3 text-sm text-[var(--muted)]">Área: {inst.stack.join(', ')}.</p>
+                </details>
+                {/* O link para o site fica no rodapé do cartão; sem site cadastrado, não aparece. */}
+                {inst.site && (
+                  <p className="mt-auto pt-4">
+                    <LinkExterno href={inst.site}>
+                      Ver site ↗<span className="sr-only"> de {inst.sigla}</span>
+                    </LinkExterno>
+                  </p>
+                )}
               </Cartao>
             ))}
           </div>
@@ -227,72 +395,61 @@ export default function App() {
 
         <Secao id="depoimentos" titulo="O que dizem sobre mim">
           <div className="grid gap-6 md:grid-cols-2">
-            {depoimentos.map((d) => (
-              <figure
-                key={d.nome}
-                className="flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6"
-              >
-                <blockquote className="leading-relaxed">
-                  <p>
-                    <span aria-hidden="true" className="mr-1 text-2xl font-bold text-[var(--accent)]">
-                      “
-                    </span>
-                    {d.texto}
-                  </p>
-                </blockquote>
-                <figcaption className="mt-auto flex items-center gap-3 pt-5">
-                  {d.foto ? (
-                    <img
-                      src={`${base}${d.foto}`}
-                      alt=""
-                      width={48}
-                      height={48}
-                      loading="lazy"
-                      className="h-12 w-12 shrink-0 rounded-full object-cover"
-                    />
-                  ) : (
-                    <span
-                      aria-hidden="true"
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] font-bold text-[var(--accent)]"
-                    >
-                      {iniciais(d.nome)}
-                    </span>
-                  )}
-                  <span>
-                    <span className="block font-semibold">
-                      {d.linkedin ? (
-                        <LinkExterno href={d.linkedin}>
-                          {d.nome}
-                          <span className="sr-only"> no LinkedIn</span>
-                        </LinkExterno>
-                      ) : (
-                        d.nome
-                      )}
-                    </span>
-                    <span className="block text-sm text-[var(--muted)]">{d.cargo}</span>
-                    <span className="block text-xs text-[var(--muted)]">{d.relacao}</span>
-                  </span>
-                </figcaption>
-              </figure>
+            {depoimentos.slice(0, DEPOIMENTOS_A_VISTA).map((d) => (
+              <CartaoDepoimento key={d.nome} d={d} />
             ))}
           </div>
+          {/* As outras recomendações abrem com um clique. */}
+          <details className="mt-6">
+            <summary className="cursor-pointer py-2 font-semibold text-[var(--accent)]">
+              Ver mais {depoimentos.length - DEPOIMENTOS_A_VISTA} recomendações
+            </summary>
+            <div className="mt-4 grid gap-6 md:grid-cols-2">
+              {depoimentos.slice(DEPOIMENTOS_A_VISTA).map((d) => (
+                <CartaoDepoimento key={d.nome} d={d} />
+              ))}
+            </div>
+          </details>
           <p className="mt-6 text-sm text-[var(--muted)]">
             Recomendações recebidas no{' '}
             <LinkExterno href={`${perfil.linkedin}details/recommendations/`}>LinkedIn</LinkExterno>.
           </p>
+          {/* Convite para opinar: abre um e-mail pronto. O endereço aparece escrito para quem não usa programa de e-mail. */}
+          <div className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--accent-soft)] p-6">
+            <h3 className="text-lg font-bold">Já trabalhou comigo ou usou algo que eu fiz?</h3>
+            <p className="mt-2 max-w-2xl leading-relaxed">
+              Conte como foi, inclusive o que posso melhorar. Leio tudo e só publico com a sua autorização.
+            </p>
+            <a
+              href={linkOpiniao}
+              className="mt-4 inline-block rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-[var(--on-accent)] hover:opacity-90"
+            >
+              Deixe sua opinião
+            </a>
+            <p className="mt-3 text-sm text-[var(--muted)]">O botão abre o seu e-mail. Se preferir, escreva para {perfil.email}.</p>
+          </div>
         </Secao>
 
-        <Secao id="codigo-aberto" titulo="Código aberto">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Mapa dos projetos: todos os repositórios, em blocos que abrem e fecham (details/summary,
+            que funciona sem JavaScript e com leitor de tela). Privados aparecem sem link e sem nome de cliente. */}
+        <Secao id="mapa" titulo="Quer ver mais projetos?">
+          <p className="mb-6 text-[var(--muted)]">Abra só o que interessar. Projetos privados aparecem sem o nome do cliente.</p>
+          <div className="space-y-4">
+            {/* Código aberto: projetos que qualquer pessoa pode ver no GitHub. */}
+            <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <summary className="cursor-pointer font-semibold">
+                Código aberto <span className="font-normal text-[var(--muted)]">· o que qualquer pessoa pode ver no GitHub</span>
+              </summary>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {codigoAberto.map((repo) => (
-              <li key={repo.nome}>
+              <li key={repo.nome} className="min-w-0">
                 <a
-                  href={`${perfil.github}/${repo.nome}`}
+                  href={enderecoRepo(repo.nome)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 hover:border-[var(--accent)]"
                 >
-                  <span className="font-mono text-sm font-semibold text-[var(--accent)]">{repo.nome}</span>
+                  <span className="break-all font-mono text-sm font-semibold text-[var(--accent)]">{repo.nome}</span>
                   <span className="mt-2 text-sm leading-relaxed">{repo.descricao}</span>
                   <span className="mt-auto flex flex-wrap gap-2 pt-4">
                     {repo.stack.map((item) => (
@@ -303,21 +460,12 @@ export default function App() {
               </li>
             ))}
           </ul>
-        </Secao>
+            </details>
 
-        {/* Mapa dos projetos: todos os repositórios, em blocos que abrem e fecham (details/summary,
-            que funciona sem JavaScript e com leitor de tela). Privados aparecem sem link e sem nome de cliente. */}
-        <Secao id="mapa" titulo="Mapa dos projetos">
-          <p className="mb-6 text-sm text-[var(--muted)]">
-            Todos os meus repositórios: para que servem, onde estamos e para onde vamos. Os privados aparecem
-            sem o nome do cliente, de acordo com a LGPD e com o combinado com cada cliente.
-          </p>
-          <div className="space-y-4">
-            {/* Um bloco por grupo; o primeiro já vem aberto para mostrar o formato. */}
-            {mapaProjetos.map((grupo, indice) => (
+            {/* Um bloco por grupo; todos começam fechados para a página ficar leve de ler. */}
+            {mapaProjetos.map((grupo) => (
               <details
                 key={grupo.grupo}
-                open={indice === 0}
                 className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
               >
                 <summary className="cursor-pointer font-semibold">
@@ -329,7 +477,7 @@ export default function App() {
                       <p className="flex flex-wrap items-center gap-2 font-semibold">
                         {/* Só os públicos ganham link para o GitHub; se não houver repo, o título fica sem link. */}
                         {projeto.repo ? (
-                          <LinkExterno href={`${perfil.github}/${projeto.repo}`}>{projeto.titulo}</LinkExterno>
+                          <LinkExterno href={enderecoRepo(projeto.repo)}>{projeto.titulo}</LinkExterno>
                         ) : (
                           projeto.titulo
                         )}
@@ -366,10 +514,10 @@ export default function App() {
                 {estudos.publicos.map((nome) => (
                   <li key={nome}>
                     <a
-                      href={`${perfil.github}/${nome}`}
+                      href={enderecoRepo(nome)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-xs text-[var(--accent)] underline-offset-4 hover:underline"
+                      className="inline-block break-all py-1.5 font-mono text-xs text-[var(--accent)] underline-offset-4 hover:underline"
                     >
                       {nome}
                     </a>
@@ -379,27 +527,6 @@ export default function App() {
               <p className="mt-4 text-sm text-[var(--muted)]">{estudos.privados}</p>
             </details>
           </div>
-        </Secao>
-
-        <Secao id="experiencia" titulo="Experiência">
-          <ol className="relative space-y-8 border-l border-[var(--border)] pl-6">
-            {experiencias.map((exp) => (
-              <li key={exp.cargo + exp.periodo} className="relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[var(--accent)] bg-[var(--bg)]"
-                />
-                <p className="text-sm text-[var(--muted)]">{exp.periodo}</p>
-                <h3 className="text-lg font-bold">{exp.cargo}</h3>
-                <p className="text-[var(--muted)]">{exp.empresa}</p>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
-                  {exp.itens.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
         </Secao>
 
         <Secao id="formacao" titulo="Formação e certificações">
@@ -414,54 +541,68 @@ export default function App() {
                 </li>
               ))}
             </ul>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {certificacoes.map((c) => (
-                <li key={c.nome} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-                  <p className="text-sm font-semibold">{c.nome}</p>
-                  <p className="text-xs text-[var(--muted)]">{c.emissor}</p>
-                </li>
-              ))}
-            </ul>
+            {/* Certificações: começam fechadas; o título já mostra quantas são. */}
+            <details className="self-start rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <summary className="cursor-pointer font-semibold">
+                Ver as {certificacoes.length} certificações{' '}
+                <span className="font-normal text-[var(--muted)]">· Scrum, IA na AWS, Python e agilidade</span>
+              </summary>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {certificacoes.map((c) => (
+                  <li key={c.nome} className="rounded-xl border border-[var(--border)] px-4 py-3">
+                    <p className="text-sm font-semibold">{c.nome}</p>
+                    <p className="text-xs text-[var(--muted)]">{c.emissor}</p>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
         </Secao>
 
-        {/* Estudos de agora: um cartão por curso, com o andamento verdadeiro. Os dados vêm de src/data.ts. */}
+        {/* Estudos em duas listas: o que já comecei e o que vem depois. Os dados vêm de src/data.ts. */}
         <Secao id="estudos" titulo="O que estou estudando">
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {/* Percorre a lista e desenha um cartão para cada curso; "key" é o nome, que não se repete. */}
-            {estudosAtuais.map((e) => (
-              <li key={e.nome} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-                <p className="text-sm font-semibold">{e.nome}</p>
-                <p className="text-xs text-[var(--muted)]">{e.onde}</p>
-                <p className="mt-1 text-xs font-medium text-[var(--accent)]">{e.situacao}</p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {(['Agora', 'Depois'] as const).map((fase) => (
+              <div key={fase} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+                <h3 className="text-lg font-bold text-[var(--accent)]">{fase}</h3>
+                <ul className="mt-3 space-y-3">
+                  {/* Mostra só os cursos desta fase. */}
+                  {estudosAtuais
+                    .filter((e) => e.fase === fase)
+                    .map((e) => (
+                      <li key={e.nome}>
+                        <p className="font-semibold">{e.nome}</p>
+                        <p className="text-sm text-[var(--muted)]">
+                          {e.onde} · {e.situacao}
+                        </p>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Secao>
+
+        {/* Ferramentas: um cartão por finalidade, com os nomes em texto corrido para ler rápido. */}
+        <Secao id="stack" titulo="Ferramentas que uso">
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {stack.map((g) => (
+              <li key={g.grupo} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+                <h3 className="font-bold">{g.grupo}</h3>
+                <p className="text-sm text-[var(--muted)]">{g.descricao}</p>
+                <p className="mt-3 leading-relaxed">{g.itens.join(' · ')}</p>
               </li>
             ))}
           </ul>
         </Secao>
 
-        <Secao id="stack" titulo="Stack">
-          <dl className="grid gap-8">
-            {stack.map((g) => (
-              <div key={g.grupo}>
-                <dt className="font-semibold">{g.grupo}</dt>
-                <dd className="mb-3 text-sm text-[var(--muted)]">{g.descricao}</dd>
-                <dd className="flex flex-wrap gap-2">
-                  {g.itens.map((item) => (
-                    <Tag key={item}>{item}</Tag>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Secao>
-
         <Secao id="contato" titulo="Vamos conversar?">
           <p className="max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-            Aberto a vagas de desenvolvimento e implantação de software, e a projetos para academias, federações,
-            instituições de ensino e pequenos negócios.
+            {perfil.busca} Trabalho 100% remoto. Se fizer sentido para a sua equipe, me escreva: respondo por
+            e-mail ou pelo LinkedIn.
           </p>
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-lg">
-            <a href={`mailto:${perfil.email}`} className="font-medium text-[var(--accent)] hover:underline">
+            <a href={`mailto:${perfil.email}`} className="min-w-0 break-all font-medium text-[var(--accent)] hover:underline">
               {perfil.email}
             </a>
             <LinkExterno href={perfil.linkedin}>LinkedIn</LinkExterno>
