@@ -23,7 +23,7 @@ export const sobre = [
   'Tenho mais de 14 anos em suporte B2B, infraestrutura e implantação de sistemas: suporte ao NCR Colibri, onboarding em food service e, no Grupo Boticário, implantação e sustentação de mais de 4.500 PDVs em franquias, incluindo migrações de dados de sistemas legados.',
   // Experiência de out a nov/2026 (saída em 30/11/2026): o olhar de implantação aplicado ao estoque.
   'De outubro a novembro de 2026 fui Auxiliar de Estoque na Gaúcho Parafusos: organizei o estoque central e o setor de recebimento de mercadorias, fiz o diagnóstico e o plano do inventário e treinei a equipe para contar o estoque pelo celular. Hoje me dedico aos estudos e aos projetos e busco uma vaga CLT ou de estágio em suporte, implantação ou desenvolvimento júnior.',
-  'Sou técnico em Desenvolvimento de Sistemas e estou cursando Engenharia de Software (migrei de Engenharia da Computação em dez. 2026; o aproveitamento das disciplinas está em análise). Levo para os projetos o que estudo no curso: levantamento de requisitos, modelagem de dados, arquitetura, testes e processos ágeis. Aprendo construindo: cada projeto deste portfólio começou do zero e me obrigou a estudar o que eu ainda não sabia.',
+  'Sou técnico em Desenvolvimento de Sistemas e estou cursando Engenharia de Software (migrei de Engenharia da Computação em dez. 2026, com 23 das 49 disciplinas já concluídas; previsão de conclusão: 2028). Levo para os projetos o que estudo no curso: levantamento de requisitos, modelagem de dados, arquitetura, testes e processos ágeis. Aprendo construindo: cada projeto deste portfólio começou do zero e me obrigou a estudar o que eu ainda não sabia.',
   'Desenvolvo em pair programming com IA (Claude Code e Gemini). Meu papel: criar a ideia, entender a necessidade do usuário, definir os requisitos, revisar e testar o resultado. A IA acelera a escrita do código; a responsabilidade pelo que vai para o ar é minha.',
   // 15/11/2026: o time passou a trabalhar em Scrum, com uma PO e QA que testa cada entrega antes do cliente.
   'Trabalho em Scrum: backlog nas issues do GitHub, um painel por projeto com os testes de cada pessoa, Definição de Pronto e uma página de andamento verdadeira para cada cliente. Uma PO e QA testa cada entrega antes de ela chegar ao cliente.',
@@ -514,8 +514,8 @@ export const experiencias: Experiencia[] = [
 ]
 
 export const formacao = [
-  // Dez/2026: trocou Engenharia da Computação por Engenharia de Software; período e conclusão dependem do aproveitamento de estudos (em análise).
-  { curso: 'Engenharia de Software', instituicao: 'UniAmérica Descomplica (EAD)', status: 'em andamento · aproveitamento de disciplinas em análise' },
+  // Dez/2026: trocou Engenharia da Computação por Engenharia de Software; o histórico de 26/12/2026 mostra 23 de 49 disciplinas concluídas. 2028 é previsão minha, não data da faculdade.
+  { curso: 'Engenharia de Software', instituicao: 'UniAmérica Descomplica (EAD)', status: 'em andamento · 23 de 49 disciplinas concluídas · previsão: 2028' },
   { curso: 'Técnico em Desenvolvimento de Sistemas', instituicao: 'ETE Jurandir Bezerra Lins', status: '2021 – 2022' },
   { curso: 'Aceleração de Carreira em Design Orientado a Dados', instituicao: 'CESAR School', status: '2025' },
   // Cursos de qualificação: nome, instituição e período.
