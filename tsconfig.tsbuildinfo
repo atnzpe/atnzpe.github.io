@@ -1,1 +1,1 @@
-{"root":["./src/acessibilidade.tsx","./src/app.tsx","./src/data.ts","./src/entry-server.tsx","./src/main.tsx","./src/projetospublicos.ts","./src/testes/dados.test.ts","./src/testes/pagina.test.tsx","./vite.config.ts"],"version":"5.9.3"}
+{"root":["./src/acessibilidade.tsx","./src/app.tsx","./src/data.ts","./src/entry-server.tsx","./src/main.tsx","./src/projetospublicos.ts","./src/testes/dados.test.ts","./src/testes/pagina.test.tsx","./src/testes/verdade-unica.test.ts","./vite.config.ts"],"version":"5.9.3"}
