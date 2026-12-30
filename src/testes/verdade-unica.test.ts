@@ -22,6 +22,11 @@ describe('currículo e portfólio contam a mesma história', () => {
     expect(curriculo).toContain(perfil.local)
   })
 
+  it('o currículo público não mostra telefone', () => {
+    // O telefone vai só nos currículos enviados direto para as vagas.
+    expect(curriculo).not.toMatch(/\(?\d{2}\)?\s?9\d{4}-?\d{4}/)
+  })
+
   it('as datas dos empregos com mês e ano são as mesmas', () => {
     // Fica fora o trabalho de desenvolvedor: no currículo ele aparece separado, projeto por projeto.
     const empregos = experiencias.filter((e) => /^[a-z]{3}\/\d{4} – [a-z]{3}\/\d{4}$/.test(e.periodo))
