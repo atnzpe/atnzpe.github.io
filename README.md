@@ -24,3 +24,8 @@ bun run dev
 ```
 
 A versão anterior (template iPortfolio, 2024) continua no histórico do git.
+
+## Testes
+
+- `bun run test` roda os testes unitários (`src/testes/dados.test.ts`) e os automatizados da página (`src/testes/pagina.test.tsx`).
+- Eles rodam sozinhos em cada pull request e antes de cada publicação. Se um falhar, o site não é publicado.
