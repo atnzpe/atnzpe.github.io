@@ -22,12 +22,13 @@ export const perfil = {
 export const sobre = [
   'Tenho mais de 14 anos em suporte B2B, infraestrutura e implantação de sistemas: suporte ao NCR Colibri, onboarding em food service e, no Grupo Boticário, implantação e sustentação de mais de 4.500 PDVs em franquias, incluindo migrações de dados de sistemas legados.',
   // Experiência de out a nov/2026 (saída em 30/11/2026): o olhar de implantação aplicado ao estoque.
-  'De outubro a novembro de 2026 fui Auxiliar de Estoque na Gaúcho Parafusos: organizei o estoque central e o setor de recebimento de mercadorias, fiz o diagnóstico e o plano do inventário e treinei a equipe para contar o estoque pelo celular. Foi o mesmo trabalho de implantação que fiz por 14 anos, agora no chão do armazém. Hoje me dedico ao desenvolvimento e busco minha primeira vaga na área.',
+  'De outubro a novembro de 2026 fui Auxiliar de Estoque na Gaúcho Parafusos: organizei o estoque central e o setor de recebimento de mercadorias, fiz o diagnóstico e o plano do inventário e treinei a equipe para contar o estoque pelo celular. Hoje me dedico aos estudos e aos projetos e busco uma vaga CLT ou de estágio em suporte, implantação ou desenvolvimento júnior.',
   'Sou técnico em Desenvolvimento de Sistemas e estou cursando Engenharia de Software (migrei de Engenharia da Computação em dez. 2026; o aproveitamento das disciplinas está em análise). Levo para os projetos o que estudo no curso: levantamento de requisitos, modelagem de dados, arquitetura, testes e processos ágeis. Aprendo construindo: cada projeto deste portfólio começou do zero e me obrigou a estudar o que eu ainda não sabia.',
   'Desenvolvo em pair programming com IA (Claude Code e Gemini). Meu papel: criar a ideia, entender a necessidade do usuário, definir os requisitos, revisar e testar o resultado. A IA acelera a escrita do código; a responsabilidade pelo que vai para o ar é minha.',
   // 15/11/2026: o time passou a trabalhar em Scrum, com uma PO e QA que testa cada entrega antes do cliente.
   'Trabalho em Scrum: backlog nas issues do GitHub, um painel por projeto com os testes de cada pessoa, Definição de Pronto e uma página de andamento verdadeira para cada cliente. Uma PO e QA testa cada entrega antes de ela chegar ao cliente.',
-  'Fora do software, sou iniciante no universo maker: estudo impressão 3D pela Bambu Academy e modelagem no Fusion 360, e estou criando o 3DroneAssú, um hub de estudos que une impressão 3D, sistemas e drones.',
+  // 30/12/2026: a 3DroneAssú tem público definido, mas ainda não tem cliente pagante; o texto diz isso.
+  'Estou preparando a 3DroneAssú, minha empresa de tecnologia para pequenas lojas, que começa por implantação e suporte de sistemas à distância. O site está em construção. Fora do software, sou iniciante no universo maker: estudo impressão 3D pela Bambu Academy, modelagem no Fusion 360 e drones.',
 ]
 
 export type Produto = {
@@ -81,17 +82,18 @@ export const produtos: Produto[] = [
     nome: 'Lagartixa de Fogo',
     emoji: '🦎',
     resumo:
-      'App de oficina para carro, moto e veículos elétricos, no celular e sem internet: ordem de serviço, orçamento, estoque, agenda com lembrete de manutenção e diagnóstico de elétricos. Plano grátis com 12 OS por mês.',
+      // 30/12/2026: separa o que já existe do que é plano (OS, agenda e cobrança ainda não existem).
+      'App de oficina para carro, moto e veículos elétricos, pensado para o celular e sem internet. Os cadastros e o estoque já funcionam; ordem de serviço, orçamento, agenda e diagnóstico na tela são as próximas fases.',
     destaques: [
       'Cadastros de clientes, veículos, peças, mecânicos e serviços com kit de peças',
       'Entrada de peças em lote com histórico de movimentação',
-      'Base de diagnóstico de elétricos com 205 fichas, códigos de erro do display e conectores',
+      'Base de diagnóstico de elétricos com 205 fichas prontas (a tela de consulta ainda será feita)',
       'Funciona sem internet (SQLite no próprio aparelho)',
-      'Liberação do plano pago por código com assinatura digital, sem servidor',
+      '22 telas com visual novo e 144 testes automáticos',
     ],
     stack: ['Python', 'Flet', 'SQLite', 'MVVM'],
-    // 24/12/2026: fundação pronta; OS, cobrança e APK são as próximas fases.
-    status: 'Em construção · cadastros prontos; ordem de serviço e app Android em seguida',
+    // 30/12/2026: APK de teste rodou num celular (login e cliente); nenhuma oficina testou ainda.
+    status: 'Em construção · cadastros prontos no computador; primeiro app Android de teste gerado',
   },
 ]
 
@@ -107,18 +109,18 @@ export const instituicoes: Instituicao[] = [
   {
     sigla: 'CBSA',
     nome: 'Confederação Brasileira de Sambo',
-    // Situação de 09/12/2026: portal em produção e painel novo em Laravel publicado.
+    // Situação de 30/12/2026: portal na versão 1.29.1; calendário editável pelo painel desde 24/12.
     trabalho:
-      'Portal em produção com SEO, mobile first e acessibilidade (contraste AA, menus pelo teclado, leitor de tela), tradução em vários idiomas e imagens otimizadas (de 13,9 MB para 5,6 MB). Publicado: o novo painel administrativo em Laravel, com login protegido contra tentativas repetidas, usuários, papéis e permissões, federações, notícias com editor de blocos e versões, e galeria de fotos com regras da LGPD.',
+      'Portal em produção com SEO, mobile first e acessibilidade (contraste AA, menus pelo teclado, leitor de tela), tradução em vários idiomas e imagens otimizadas (de 13,9 MB para 5,6 MB). Publicado: o novo painel administrativo em Laravel, com login protegido contra tentativas repetidas, usuários, papéis e permissões, federações, notícias com editor de blocos e versões, galeria de fotos com regras da LGPD e calendário em que as federações enviam os seus eventos para aprovação.',
     stack: ['PHP 8', 'Laravel 13', 'MySQL', 'GitHub Actions'],
     site: 'https://www.sambocbsa.com.br/',
   },
   {
     sigla: 'IBTO',
     nome: 'Instituto Brasileiro de Treinamento Operacional',
-    // Situação de 24/10/2026: site e plataforma no ar na homologação, para o piloto.
+    // 20/12/2026: projeto pausado, esperando a diretoria.
     trabalho:
-      'Site institucional e plataforma de cursos, no ar em homologação para o piloto: matrículas com conferência de comprovante, provas de múltipla escolha corrigidas no servidor, certificados com número de série e validação pública, livro-caixa e relatórios financeiros, anuidade dos filiados, Rede Nacional de instrutores por estado, três idiomas, política de privacidade (LGPD) e testes automáticos de acessibilidade e desempenho a cada publicação.',
+      'Site institucional no ar e plataforma de cursos em homologação (ambiente de teste). O projeto está em pausa, esperando a diretoria para o piloto. Já construído: matrículas com conferência de comprovante, provas de múltipla escolha corrigidas no servidor, certificados com número de série e validação pública, livro-caixa e relatórios financeiros, anuidade dos filiados, Rede Nacional de instrutores por estado, três idiomas, política de privacidade (LGPD) e testes automáticos de acessibilidade e desempenho a cada publicação.',
     stack: ['React', 'TypeScript', 'Laravel 13', 'Inertia', 'MySQL', 'Pest', 'GitHub Actions'],
     site: 'https://ib-to.org',
   },
@@ -127,25 +129,34 @@ export const instituicoes: Instituicao[] = [
     sigla: 'Ragnar Ukraine Course',
     nome: 'Plataforma de cursos de um instrutor de drones táticos',
     trabalho:
-      // Situação de 21/12/2026 (versão 0.78.0, ver as notas da versão no próprio site).
-      'Projeto iniciado em out/2026 a partir da maquete do cliente no Google AI Studio. Hoje está no ar: vitrine de cursos online, presenciais e mistos, cadastro a partir do curso, Pix confirmado pelo PagBank que libera o curso sozinho, videoaulas, painel do instrutor com alunos, financeiro e chamados, lista da turma em PDF, botão de Libras, manual de ajuda e notas da versão públicas.',
+      // Situação de 28/12/2026 (versão 0.86.0, ver as notas da versão no próprio site).
+      'Projeto iniciado em out/2026 a partir da maquete do cliente no Google AI Studio. Hoje está no ar: vitrine de cursos online, presenciais e mistos, cadastro a partir do curso, Pix confirmado pelo PagBank que libera o curso sozinho, videoaulas, painel do instrutor com alunos, financeiro e chat de atendimento, desconto por curso, lista da turma em PDF, botão de Libras, manual de ajuda e notas da versão públicas.',
     stack: ['Laravel 13', 'React', 'TypeScript', 'MySQL'],
     site: 'https://ragnarukrainecourse.com.br/',
   },
   {
     sigla: 'Takimura Fight',
     nome: 'Equipe de lutas',
-    trabalho: 'Landing page integrada ao Dojo Manager.',
+    // 30/12/2026: a ligação com o Dojo Manager ainda não está no ar; é a próxima fase.
+    trabalho: 'Landing page da equipe no ar. Próxima fase: ligar a Área do Aluno ao Dojo Manager.',
     stack: ['React', 'TypeScript', 'Vite'],
     site: 'https://takimurafight.vercel.app/',
   },
   {
     sigla: 'COBRAM',
     nome: 'Confederação Brasileira de Artes Marciais',
-    // 09/12/2026: começou a validação do site (conferir cada página antes de mudar).
-    trabalho: 'Desenvolvedor Web da diretoria administrativa: apoio técnico, presença digital e análise de qualidade (QA) do site. Em dez/2026 comecei a validação do site.',
+    // 29/12/2026: site na versão 1.5.1, com documentação de SEO, acessibilidade e QA.
+    trabalho: 'Desenvolvedor Web da diretoria administrativa: apoio técnico, presença digital e análise de qualidade (QA) do site. Em dez/2026 validei as páginas e documentei versões, SEO, acessibilidade e testes.',
     stack: ['Desenvolvimento web', 'QA'],
     site: 'https://cobram.org/',
+  },
+  {
+    // 30/12/2026: entrou na lista. O site é feito num construtor visual, por isso o trabalho é QA e ajustes, não código.
+    sigla: 'MAIC',
+    nome: 'Martial Arts International Confederation',
+    trabalho: 'Análise de qualidade (QA) e ajustes do site em inglês, feito num construtor visual: títulos das páginas, menu no celular e formulário de contato.',
+    stack: ['QA', 'SEO', 'Acessibilidade'],
+    site: 'https://internationalconfederation.org/',
   },
 ]
 
@@ -220,11 +231,12 @@ export const codigoAberto: Repo[] = [
   { nome: 'krav_maga_analyzer', descricao: 'Compara o vídeo do aluno com o do mestre e dá uma pontuação ao movimento.', stack: ['Python'] },
   { nome: 'quiz_sfpc', descricao: 'Simulado para a certificação Scrum Foundation (SFPC).', stack: ['Python', 'Flet'] },
   { nome: 'app-receitas', descricao: 'App de receitas offline-first em arquitetura MVVM.', stack: ['Python', 'Flet', 'SQLite'] },
-  { nome: 'DojoManager-Comercial', descricao: 'Primeira versão do Dojo Manager, sem custo de servidor.', stack: ['Google Apps Script'] },
+  // 30/12/2026: o DojoManager-Comercial virou privado; no lugar entrou o dose-certa, que é público.
+  { nome: 'dose-certa', descricao: 'Estoque de bebidas para bares e adegas: conta as doses pelo peso da garrafa.', stack: ['Python', 'Flet'] },
 ]
 
 // ---------------------------------------------------------------------------
-// MAPA DE TODOS OS PROJETOS (situação de 24/12/2026)
+// MAPA DE TODOS OS PROJETOS (situação de 30/12/2026)
 // Mostra cada repositório do GitHub em três frases: para que serve, onde estamos
 // e para onde vamos. Regra de privacidade (LGPD e combinado com os clientes):
 // repositório privado aparece SEM o nome do cliente e SEM link, só com uma
@@ -272,18 +284,18 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         // 24/12/2026: o módulo de oficina e os apps de oficina em Flet viraram um app único.
         titulo: 'Lagartixa de Fogo',
         privado: true,
-        serve: 'App de oficina para carro, moto e veículos elétricos: OS, orçamento, estoque, agenda com lembrete de manutenção e diagnóstico de elétricos, sem internet.',
-        agora: 'Repositório único criado em 24/12/2026, juntando cinco projetos: cadastros e estoque funcionando no computador e 205 fichas de diagnóstico prontas.',
-        proximo: 'Ordem de serviço com PDF e WhatsApp, plano pago por código, app Android e piloto com uma rede de lojas de bicicleta.',
+        serve: 'App de oficina para carro, moto e veículos elétricos, sem internet.',
+        agora: 'As 22 telas de cadastro e estoque estão no visual novo e funcionam no computador; no celular, só o login e o cadastro de cliente foram testados.',
+        proximo: 'Testar as telas novas no celular; depois, ordem de serviço com PDF e WhatsApp, e piloto com uma oficina.',
       },
       {
         titulo: 'Contador de estoque',
         privado: true,
         serve: 'App de celular para contar estoque lendo o código de barras e exportar no formato que o sistema da loja pede.',
-        // 09/12/2026: a contagem feita no estoque da Gaúcho virou a base deste app, junto com a regra do dose-certa.
+        // 09/12/2026: um inventário real virou a base deste app, junto com a regra do dose-certa.
         agora: 'Só o plano escrito, com o diagnóstico de um inventário real de mais de 31 mil produtos; ainda não tem código.',
         // 09/12/2026: o app nasce junto com o dose-certa (mesma ideia de contar pelo celular).
-        proximo: 'Construir o app junto com o dose-certa, usando o inventário da Gaúcho como caso real.',
+        proximo: 'Construir o app junto com o dose-certa, usando esse inventário como caso real.',
       },
     ],
   },
@@ -293,18 +305,18 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
     projetos: [
       {
         titulo: 'IBTO · site institucional',
-        repo: 'Instituto-Brasileiro-de-Treinamento-Operacional',
-        privado: false,
+        // 30/12/2026: o repositório virou privado, por isso saiu o link.
+        privado: true,
         serve: 'Site do Instituto Brasileiro de Treinamento Operacional, com blog, eventos e Rede Nacional de instrutores.',
         agora: 'No ar, com 53 tarefas concluídas.',
-        proximo: 'Seguir depois da reunião com a diretoria.',
+        proximo: 'Em pausa: seguir depois da reunião com a diretoria.',
       },
       {
         titulo: 'IBTO · plataforma de cursos',
-        repo: 'ibto-plataforma',
-        privado: false,
+        // 30/12/2026: o repositório virou privado, por isso saiu o link.
+        privado: true,
         serve: 'Cursos online com matrícula, provas, certificados com validação pública e área do filiado.',
-        agora: 'Em homologação (ambiente de teste) para o piloto.',
+        agora: 'Em homologação (ambiente de teste); projeto em pausa.',
         proximo: 'Piloto com a diretoria e publicação.',
       },
       {
@@ -312,31 +324,31 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         titulo: 'CBSA · portal e painel',
         privado: true,
         serve: 'Portal da Confederação Brasileira de Sambo e o novo painel administrativo em Laravel.',
-        // 09/12/2026: o painel novo foi publicado.
-        agora: 'Portal e painel novo em produção.',
-        proximo: 'Acompanhar o uso do painel e ajustar o que a confederação pedir.',
+        // 30/12/2026: versão 1.29.1 no ar.
+        agora: 'Portal e painel em produção, versão 1.29.1 (30/12/2026).',
+        proximo: 'Publicar inscrições em cursos e comunicados oficiais, que já estão prontos e esperam teste.',
       },
       {
         titulo: 'Plataforma de cursos de drones',
         privado: true,
         serve: 'Plataforma de cursos de um instrutor de drones táticos, feita a partir da maquete do cliente.',
-        // 21/12/2026: versões 0.77 e 0.78 publicadas em ragnarukrainecourse.com.br.
-        agora: 'No ar, versão 0.78 (21/12/2026), com Pix, videoaulas e painel do instrutor.',
-        proximo: 'Seguir os pedidos do instrutor, versão por versão.',
+        // 28/12/2026: versão 0.86.0 publicada em ragnarukrainecourse.com.br.
+        agora: 'No ar, versão 0.86 (28/12/2026), com Pix, videoaulas, financeiro e painel do instrutor.',
+        proximo: 'Esperar o teste do instrutor nos pedidos já entregues.',
       },
       {
         titulo: 'Landing page de uma equipe de lutas',
         privado: true,
-        serve: 'Página de apresentação ligada ao Dojo Manager.',
+        serve: 'Página de apresentação da equipe.',
         agora: 'No ar.',
-        proximo: 'Receber os dados do Dojo Manager quando o piloto começar.',
+        proximo: 'Ligar a Área do Aluno ao Dojo Manager.',
       },
       {
-        // 23/12/2026: entrou o quinto cliente, um salão de tranças.
-        titulo: 'Clientes do SoFi OS (5 repositórios sem código)',
+        // 29/12/2026: o comércio com entregas foi encerrado; ficaram quatro clientes.
+        titulo: 'Clientes do SoFi OS (repositórios sem código)',
         privado: true,
-        serve: 'Guardam só o combinado com cada cliente (escopo, marca e pedidos): uma loja de celulares, um restaurante, um comércio com entregas, uma rede de lojas de bicicleta e um salão de tranças.',
-        agora: 'Loja com ambiente de teste no ar; os outros quatro em levantamento do que precisam.',
+        serve: 'Guardam só o combinado com cada cliente (escopo, marca e pedidos): uma loja de celulares, um restaurante, uma rede de lojas de bicicleta e um salão de tranças.',
+        agora: 'Loja com ambiente de teste no ar; os outros três em levantamento do que precisam.',
         proximo: 'Teste com a loja; depois, a venda no balcão do restaurante e a primeira loja de bicicleta.',
       },
     ],
@@ -347,8 +359,8 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
     projetos: [
       {
         titulo: 'DojoManager-Comercial',
-        repo: 'DojoManager-Comercial',
-        privado: false,
+        // 30/12/2026: o repositório virou privado, por isso saiu o link.
+        privado: true,
         serve: 'Primeira versão do Dojo Manager, feita em Google Apps Script, sem custo de servidor.',
         agora: 'Encerrada; substituída pela versão em React + Supabase.',
         proximo: 'Fica como histórico.',
@@ -481,9 +493,9 @@ export const experiencias: Experiencia[] = [
     empresa: 'Projetos próprios, clientes e trabalho voluntário',
     periodo: '2024 – atual',
     itens: [
-      'Criação do Dojo Manager, do SoFi OS e do Lagartixa de Fogo, do modelo de dados à interface',
+      'Criação do Dojo Manager, do SoFi OS e do Lagartixa de Fogo: ideia, requisitos, testes e código em pair programming com IA',
       'Plataformas em Laravel + React para o IBTO e para um instrutor de drones táticos',
-      'Portal e novo painel em Laravel para a CBSA; trabalho para Takimura Fight e COBRAM',
+      'Portal e novo painel em Laravel para a CBSA; trabalho para Takimura Fight, COBRAM e MAIC',
     ],
   },
   {
@@ -528,12 +540,26 @@ export const experiencias: Experiencia[] = [
 
 export const formacao = [
   // Dez/2026: trocou Engenharia da Computação por Engenharia de Software; período e conclusão dependem do aproveitamento de estudos (em análise).
-  { curso: 'Engenharia de Software', instituicao: 'Descomplica Faculdade Digital', status: 'em andamento · aproveitamento de disciplinas em análise' },
+  { curso: 'Engenharia de Software', instituicao: 'UniAmérica Descomplica (EAD)', status: 'em andamento · aproveitamento de disciplinas em análise' },
   { curso: 'Técnico em Desenvolvimento de Sistemas', instituicao: 'ETE Jurandir Bezerra Lins', status: '2021 – 2022' },
   { curso: 'Aceleração de Carreira em Design Orientado a Dados', instituicao: 'CESAR School', status: '2025' },
   // Cursos de qualificação: nome, instituição e período.
   { curso: 'Eletricista Industrial (FIC), com Petrobras e FAIFSul', instituicao: 'Instituto Federal', status: '2026 – 2027 · em andamento' },
   { curso: 'Metrologia Dimensional', instituicao: 'IFOPI', status: '2026' },
+]
+
+// Cursos livres e trilhas de agora (30/12/2026). Cada item tem:
+// - nome: o curso ou a trilha (ex.: 'Claude Code 101');
+// - onde: quem oferece (ex.: 'Claude Academy');
+// - situacao: a verdade sobre o andamento. Só vira certificação quando for concluído.
+// Datas e horários de estudo ficam fora daqui de propósito (privacidade).
+export const estudosAtuais = [
+  { nome: 'Claude Code 101', onde: 'Claude Academy', situacao: 'em andamento · 3 de 12 aulas' },
+  { nome: 'Certificado de IA do Google', onde: 'Coursera, pelo CIEE', situacao: 'inscrito · começo em jan/2027' },
+  { nome: 'Fundamentos do Python 1', onde: 'Cisco', situacao: 'inscrito · depois do curso de IA' },
+  { nome: 'Fundamentos do Python 2', onde: 'Cisco', situacao: 'inscrito · depois do Python 1' },
+  { nome: 'Ciência de Dados com Python', onde: 'Cisco', situacao: 'inscrito · depois do Python 2' },
+  { nome: 'Mapa Full Stack, começando por Git e GitHub', onde: 'roadmap.sh', situacao: 'guia de estudo · pratico nos meus projetos' },
 ]
 
 export const certificacoes = [

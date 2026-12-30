@@ -7,7 +7,7 @@ import { resolve } from 'node:path'
 const URL_SITE = 'https://atnzpe.github.io/'
 const ssr = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
 const { render, dados } = ssr
-const { perfil, sobre, produtos, instituicoes, codigoAberto, depoimentos, experiencias, formacao, certificacoes, stack } = dados
+const { perfil, sobre, produtos, instituicoes, codigoAberto, depoimentos, experiencias, formacao, estudosAtuais, certificacoes, stack } = dados
 
 const indexPath = resolve('dist/index.html')
 const html = readFileSync(indexPath, 'utf8')
@@ -59,6 +59,9 @@ ${experiencias.map((e) => `### ${e.cargo} · ${e.empresa} (${e.periodo})\n${e.it
 
 ## Formação
 ${formacao.map((f) => `- ${f.curso} · ${f.instituicao} (${f.status})`).join('\n')}
+
+## Estudos em andamento
+${estudosAtuais.map((e) => `- ${e.nome} · ${e.onde} (${e.situacao})`).join('\n')}
 
 ## Certificações
 ${certificacoes.map((c) => `- ${c.nome} · ${c.emissor}`).join('\n')}
