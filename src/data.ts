@@ -33,6 +33,8 @@ export const sobre = [
 
 export type Produto = {
   nome: string
+  // Frase curta e sem termo técnico, para quem não é da área. Vai para o projetos.json.
+  frase: string
   emoji: string
   resumo: string
   destaques: string[]
@@ -43,6 +45,7 @@ export type Produto = {
 export const produtos: Produto[] = [
   {
     nome: 'Dojo Manager',
+    frase: 'Ajuda academias, federações e confederações de artes marciais a cuidar de alunos, turmas, mensalidades e campeonatos em um só lugar.',
     emoji: '🥋',
     resumo:
       'SaaS para academias, federações e confederações de artes marciais. Cada instituição só enxerga os próprios dados, com o isolamento feito no próprio banco.',
@@ -62,6 +65,7 @@ export const produtos: Produto[] = [
   },
   {
     nome: 'SoFi OS',
+    frase: 'Ajuda pequenos negócios a organizar a agenda, os serviços e o estoque em um só lugar.',
     emoji: '💇🏿',
     // Resumo de 03/11/2026: o produto passou a cobrir delivery, estoque e agendamento, sem citar clientes pelo nome.
     resumo:
@@ -80,6 +84,7 @@ export const produtos: Produto[] = [
   {
     // 24/12/2026: os projetos de oficina viraram um app único, com nome e modelo de cobrança próprios.
     nome: 'Lagartixa de Fogo',
+    frase: 'App para oficinas de carro, moto e elétricos cadastrarem clientes, veículos e peças, mesmo sem internet.',
     emoji: '🦎',
     resumo:
       // 30/12/2026: separa o que já existe do que é plano (OS, agenda e cobrança ainda não existem).
@@ -100,6 +105,8 @@ export const produtos: Produto[] = [
 export type Instituicao = {
   sigla: string
   nome: string
+  // Frase curta e sem termo técnico, para quem não é da área. Vai para o projetos.json.
+  frase: string
   trabalho: string
   stack: string[]
   site?: string
@@ -109,6 +116,7 @@ export const instituicoes: Instituicao[] = [
   {
     sigla: 'CBSA',
     nome: 'Confederação Brasileira de Sambo',
+    frase: 'Site oficial da Confederação Brasileira de Sambo, com um painel para a equipe publicar notícias, fotos e eventos.',
     // Situação de 30/12/2026: portal na versão 1.29.1; calendário editável pelo painel desde 24/12.
     trabalho:
       'Portal em produção com SEO, mobile first e acessibilidade (contraste AA, menus pelo teclado, leitor de tela), tradução em vários idiomas e imagens otimizadas (de 13,9 MB para 5,6 MB). Publicado: o novo painel administrativo em Laravel, com login protegido contra tentativas repetidas, usuários, papéis e permissões, federações, notícias com editor de blocos e versões, galeria de fotos com regras da LGPD e calendário em que as federações enviam os seus eventos para aprovação.',
@@ -119,6 +127,7 @@ export const instituicoes: Instituicao[] = [
     // 09/12/2026: site no ar com domínio próprio; o Gleyson liberou o nome e o link.
     sigla: 'Ragnar Ukraine Course',
     nome: 'Plataforma de cursos de um instrutor de drones táticos',
+    frase: 'Site de cursos de drones: o aluno se cadastra, paga por Pix e assiste às aulas. Projeto de apoio, sem cobrança.',
     trabalho:
       // Situação de 28/12/2026 (versão 0.86.0, ver as notas da versão no próprio site).
       // 30/12/2026: é projeto de apoio, sem cobrança; por isso o texto não fala em cliente.
@@ -129,6 +138,7 @@ export const instituicoes: Instituicao[] = [
   {
     sigla: 'Takimura Fight',
     nome: 'Equipe de lutas',
+    frase: 'Página de apresentação da equipe Takimura Fight na internet.',
     // 30/12/2026: a ligação com o Dojo Manager ainda não está no ar; é a próxima fase.
     trabalho: 'Landing page da equipe no ar. Próxima fase: ligar a Área do Aluno ao Dojo Manager.',
     stack: ['React', 'TypeScript', 'Vite'],
@@ -137,6 +147,7 @@ export const instituicoes: Instituicao[] = [
   {
     sigla: 'COBRAM',
     nome: 'Confederação Brasileira de Artes Marciais',
+    frase: 'Apoio à confederação para manter o site testado, fácil de encontrar e de usar.',
     // 29/12/2026: site na versão 1.5.1, com documentação de SEO, acessibilidade e QA.
     trabalho: 'Desenvolvedor Web da diretoria administrativa: apoio técnico, presença digital e análise de qualidade (QA) do site. Em dez/2026 validei as páginas e documentei versões, SEO, acessibilidade e testes.',
     stack: ['Desenvolvimento web', 'QA'],
@@ -146,6 +157,7 @@ export const instituicoes: Instituicao[] = [
     // 30/12/2026: entrou na lista. O site é feito num construtor visual, por isso o trabalho é QA e ajustes, não código.
     sigla: 'MAIC',
     nome: 'Martial Arts International Confederation',
+    frase: 'Testes e ajustes no site em inglês da confederação, para funcionar bem no computador e no celular.',
     trabalho: 'Análise de qualidade (QA) e ajustes do site em inglês, feito num construtor visual: títulos das páginas, menu no celular e formulário de contato.',
     stack: ['QA', 'SEO', 'Acessibilidade'],
     site: 'https://internationalconfederation.org/',

@@ -28,31 +28,31 @@ function criarId(nome: string): string {
     .replace(/^-|-$/g, '') // tira o hífen que sobrar no começo ou no fim
 }
 
-// EXEMPLO RESOLVIDO
+// É um modelo: a mesma função roda uma vez para cada produto, e cada um traz os próprios dados.
 // converterProduto: recebe um produto do data.ts e devolve a ficha no formato do projetos.json.
 function converterProduto(produto: Produto): ProjetoPublico {
   return {
     id: criarId(produto.nome), // código criado a partir do nome
     tipo: 'produto', // fixo: tudo que passa por esta função é produto próprio
     nome: produto.nome, // copia o nome
-    descricao: produto.resumo, // no data.ts o campo se chama "resumo"; aqui, "descricao"
+    descricao: produto.frase, // a frase simples escrita no cadastro (data.ts)
     situacao: produto.status, // no data.ts o campo se chama "status"; aqui, "situacao"
     stack: produto.stack, // copia a lista de tecnologias
   }
 }
 
-// EXERCÍCIO DO GLEYSON
+// Mesma ideia do converterProduto, agora para as instituições. É um modelo: roda uma vez para cada uma.
 // converterInstituicao: recebe uma instituição do data.ts e devolve a ficha no mesmo formato.
-// Campos que a instituição tem: sigla, nome, trabalho, stack e site (o site pode não existir).
+// Campos que a instituição tem: sigla, nome, frase, trabalho, stack e site (o site pode não existir).
 function converterInstituicao(instituicao: Instituicao): ProjetoPublico {
   return {
     id: criarId(instituicao.sigla), // código criado a partir da sigla
     tipo: 'instituicao', // fixo: tudo que passa por esta função é trabalho com instituição
-    nome: '', // LACUNA 1: a sigla da instituição
-    descricao: '', // LACUNA 2: o que foi feito (qual campo conta isso?)
-    situacao: '', // LACUNA 3: se tem site, 'No ar'; se não tem, 'Em andamento'
-    stack: [], // LACUNA 4: a lista de tecnologias
-    site: undefined, // LACUNA 5: o endereço do site
+    nome: instituicao.sigla, // o nome curto de cada instituição, por exemplo "CBSA"
+    descricao: instituicao.frase, // a frase simples escrita no cadastro (data.ts)
+    situacao: instituicao.site ? 'No ar' : 'Em andamento', // tem site? "No ar"; não tem? "Em andamento"
+    stack: instituicao.stack, // copia a lista de tecnologias
+    site: instituicao.site, // copia o endereço; se não existir, o campo não aparece no arquivo
   }
 }
 
