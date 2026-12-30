@@ -6,22 +6,23 @@
 <meta name="author" content="Gleyson Atanazio da Silva">
 <meta name="keywords" content="Desenvolvedor Full Stack Júnior, React, TypeScript, Supabase, PostgreSQL, PHP, Laravel, MySQL, Python, Implantação de Software, Migração de Dados">
 <style>
-  @page { size: A4; margin: 12mm 14mm; }
+  /* 30/12/2026: margens, letra e espaços um pouco menores, para o currículo caber em 2 páginas. */
+  @page { size: A4; margin: 9mm 13mm; }
   * { box-sizing: border-box; }
-  body { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; color: #1e293b; font-size: 10pt; line-height: 1.38; margin: 0; }
-  header { background: #2c3e4a; color: #fff; padding: 16px 20px; border-radius: 6px; }
+  body { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; color: #1e293b; font-size: 9.3pt; line-height: 1.27; margin: 0; }
+  header { background: #2c3e4a; color: #fff; padding: 11px 18px; border-radius: 6px; }
   header h1 { font-size: 22pt; margin: 0; font-weight: 700; letter-spacing: -0.3px; }
   header .titulo { font-size: 11.5pt; margin: 3px 0 8px; color: #fdba74; font-weight: 600; }
   header .contato { font-size: 9pt; color: #e2e8f0; margin: 0; }
   header a { color: #e2e8f0; text-decoration: none; }
-  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 1.2px; color: #2c3e4a; border-bottom: 2px solid #c2410c; padding-bottom: 3px; margin: 13px 0 7px; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 1.2px; color: #2c3e4a; border-bottom: 2px solid #c2410c; padding-bottom: 3px; margin: 9px 0 5px; break-after: avoid; /* o título nunca fica sozinho no fim da página */ }
   h3 { font-size: 10.5pt; margin: 0; }
-  .item { margin-bottom: 9px; break-inside: avoid; }
-  .meta { color: #475569; font-size: 9.2pt; margin: 1px 0 3px; }
+  .item { margin-bottom: 6px; break-inside: avoid; }
+  .meta { color: #475569; font-size: 8.8pt; margin: 0 0 2px; }
   ul { margin: 2px 0 0; padding-left: 16px; }
-  li { margin-bottom: 2px; }
+  li { margin-bottom: 1px; }
   p { margin: 0 0 6px; }
-  .comp p { margin-bottom: 3px; }
+  .comp p { margin-bottom: 2px; }
   .duas { columns: 2; column-gap: 22px; }
   .duas li { break-inside: avoid; }
   strong { color: #0f172a; }
@@ -31,12 +32,12 @@
 <header>
   <h1>Gleyson Atanazio da Silva</h1>
   <p class="titulo">Desenvolvedor Full Stack Júnior · Estudante de Engenharia de Software</p>
-  <p class="contato">Brazil · Presencial, híbrido ou remoto · (81) 99246-7787 · Recado: (81) 99219-3220 · gleysonasilva@gmail.com<br>
+  <p class="contato">Brazil · Presencial, híbrido ou remoto · (81) 99246-7787 · gleysonasilva@gmail.com<br>
   linkedin.com/in/gleysonatanazio · github.com/atnzpe · atnzpe.github.io</p>
 </header>
 
 <h2>Resumo</h2>
-<p>Desenvolvedor Full Stack Júnior com mais de 14 anos em tecnologia: suporte B2B, infraestrutura e implantação de sistemas em escala, incluindo a sustentação de mais de 4.500 PDVs no Grupo Boticário e migrações de dados de sistemas legados. Técnico em Desenvolvimento de Sistemas e estudante de Engenharia de Software, que aplico nos projetos (requisitos, arquitetura, testes e processos ágeis). Aprendo construindo: desenvolvo SaaS do zero (Dojo Manager e SoFi OS) e atuo como desenvolvedor voluntário em confederações esportivas e instituições de ensino. Desenvolvo em pair programming com IA (Claude Code e Google Gemini): eu crio a ideia, entendo a necessidade do usuário, defino os requisitos, reviso e testo o resultado.</p>
+<p>Desenvolvedor Full Stack Júnior com mais de 14 anos em tecnologia: suporte B2B, infraestrutura e implantação de sistemas em escala, incluindo a sustentação de mais de 4.500 PDVs no Grupo Boticário e migrações de dados de sistemas legados. Técnico em Desenvolvimento de Sistemas e estudante de Engenharia de Software, que aplico nos projetos (requisitos, arquitetura, testes e processos ágeis). Aprendo construindo: crio os meus próprios produtos (Dojo Manager, SoFi OS e Lagartixa de Fogo) e atuo como desenvolvedor voluntário em confederações esportivas e instituições de ensino. Desenvolvo em pair programming com IA (Claude Code e Google Gemini): eu crio a ideia, entendo a necessidade do usuário, defino os requisitos, reviso e testo o resultado.</p>
 
 <h2>Competências técnicas</h2>
 <div class="comp">
@@ -67,36 +68,58 @@
   </ul>
 </div>
 
-<h2>Desenvolvimento voluntário</h2>
+<!-- Lagartixa de Fogo: entrou em 30/12/2026; diz o que funciona hoje e o que ainda é plano -->
 <div class="item">
-  <h3>Desenvolvedor Full Stack · Confederação Brasileira de Sambo (CBSA)</h3>
-  <p class="meta">fev. 2026 – atual · PHP 8, MySQL, JavaScript, GitHub Actions · sambocbsa.com.br</p>
+  <h3>Lagartixa de Fogo · app de oficina para carro, moto e elétricos</h3>
+  <p class="meta">Criador e desenvolvedor · dez. 2026 – atual · Python, Flet, SQLite</p>
+  <ul><li>App que funciona sem internet: cadastros e estoque prontos em 22 telas, com 144 testes automáticos; primeiro app Android de teste gerado. Próxima fase: ordem de serviço.</li></ul>
+</div>
+
+<h2>Projetos com clientes e instituições</h2>
+<!-- Ragnar: nome e link liberados pelo Gleyson em 09/12/2026 -->
+<div class="item">
+  <h3>Desenvolvedor Full Stack · Ragnar Ukraine Course</h3>
+  <p class="meta">out. 2026 – atual · Laravel 13, React, TypeScript, MySQL · ragnarukrainecourse.com.br</p>
+  <ul><li>Plataforma de cursos em produção (versão 0.86): vitrine, Pix confirmado pelo PagBank que libera o curso, videoaulas, financeiro e painel do instrutor.</li></ul>
+</div>
+<div class="item">
+  <h3>Desenvolvedor Full Stack (voluntário) · Confederação Brasileira de Sambo (CBSA)</h3>
+  <p class="meta">fev. 2026 – atual · PHP 8, Laravel, MySQL, GitHub Actions · sambocbsa.com.br</p>
   <ul>
     <li>Principal desenvolvedor do portal oficial (mais de 270 commits): refatoração do código legado para estrutura modular, identidade visual responsiva, SEO e acessibilidade.</li>
-    <li>Painel Administrativo com login protegido por CSRF, usuários e permissões, federações, notícias e galeria; banco MySQL com migrations versionadas; CI/CD com testes e deploy automático para homologação e produção.</li>
+    <li>Painel Administrativo em Laravel, em produção: usuários e permissões, federações, notícias, galeria e calendário de eventos; banco MySQL com migrations versionadas; CI/CD com testes e deploy automático para homologação e produção.</li>
   </ul>
 </div>
 <div class="item">
-  <h3>Desenvolvedor Full Stack · Instituto Brasileiro de Treinamento Operacional (IBTO)</h3>
+  <h3>Desenvolvedor Full Stack (voluntário) · Instituto Brasileiro de Treinamento Operacional (IBTO)</h3>
   <p class="meta">set. 2026 – atual · React, TypeScript, Laravel 13, MySQL · ib-to.org</p>
   <ul>
-    <li>Site institucional reconstruído em React e TypeScript, com relatórios de QA; plataforma de cursos em desenvolvimento com Laravel, React (Inertia) e MySQL, CI com Pest e PHPStan.</li>
+    <li>Site institucional reconstruído em React e TypeScript, com relatórios de QA; plataforma de cursos em ambiente de teste, com Laravel, React (Inertia) e MySQL, CI com Pest e PHPStan. Em pausa, aguardando o piloto.</li>
   </ul>
 </div>
 <div class="item">
-  <h3>Desenvolvedor Web · Confederação Brasileira de Artes Marciais (COBRAM)</h3>
+  <h3>Desenvolvedor Web (voluntário) · Confederação Brasileira de Artes Marciais (COBRAM)</h3>
   <p class="meta">set. 2026 – atual · cobram.org</p>
   <ul><li>Apoio técnico à diretoria e análise de qualidade (QA) do site, com foco em SEO, acessibilidade e uso em celulares.</li></ul>
 </div>
 <div class="item">
-  <h3>Desenvolvedor Front-end · Takimura Fight</h3>
+  <h3>Desenvolvedor Front-end (voluntário) · Takimura Fight</h3>
   <p class="meta">jun. 2026 – atual · React, TypeScript, Vite, Vercel</p>
-  <ul><li>Landing page com formulário de filiação em etapas, integrada ao Dojo Manager.</li></ul>
+  <ul><li>Landing page com formulário de filiação em etapas. Próxima fase: ligação com o Dojo Manager.</li></ul>
 </div>
 
 <h2>Experiência profissional</h2>
+<!-- Gaúcho: emprego de out. a nov. de 2026; faltava neste currículo -->
 <div class="item">
-  <h3>Assistente de Implantação de Software · Grupo Boticário</h3>
+  <h3>Auxiliar de Estoque · Gaúcho Parafusos e Ferramentas</h3>
+  <p class="meta">out. 2026 – nov. 2026 · Pernambuco</p>
+  <ul>
+    <li>Organização do estoque central e do recebimento; diagnóstico e plano do inventário de mais de 31 mil produtos ativos.</li>
+    <li>Consultas autorizadas ao banco do ERP para achar saldos negativos e cadastros repetidos; treinamento da equipe na contagem pelo celular.</li>
+  </ul>
+</div>
+<div class="item">
+  <h3>Assistente de Implantação de Software · POS Cash, alocado no Grupo Boticário</h3>
   <p class="meta">mai. 2022 – mai. 2026 · Remoto</p>
   <ul>
     <li>Implantação e sustentação de tecnologias para mais de 4.500 PDVs e soluções de back-office em franquias.</li>
@@ -129,11 +152,15 @@
 
 <h2>Formação</h2>
 <ul>
-  <li><strong>Bacharelado em Engenharia de Software</strong> · Descomplica Faculdade Digital · em andamento (migrado de Engenharia da Computação em dez. 2026; aproveitamento de disciplinas em análise)</li>
+  <li><strong>Bacharelado em Engenharia de Software</strong> · UniAmérica Descomplica (EAD) · em andamento (migrado de Engenharia da Computação em dez. 2026; aproveitamento de disciplinas em análise)</li>
   <li><strong>Técnico em Desenvolvimento de Sistemas</strong> · ETE Jurandir Bezerra Lins · fev. 2021 – jul. 2022</li>
   <li><strong>Aceleração de Carreira em Design Orientado a Dados</strong> · CESAR School · out. – dez. 2025</li>
   <li><strong>Qualificação profissional:</strong> Eletricista Industrial (FIC) · Instituto Federal, com Petrobras e FAIFSul · 2026 – 2027 (em andamento) · Metrologia Dimensional · IFOPI · 2026</li>
 </ul>
+
+<!-- Estudos: só o que está começado ou com inscrição feita, com a situação de cada um -->
+<h2>Estudos em andamento</h2>
+<p><strong>Cursando:</strong> Claude Code 101 (Claude Academy) · <strong>Inscrito, a partir de jan. 2027:</strong> Certificado de IA do Google (Coursera), Fundamentos do Python 1 e 2 e Ciência de Dados com Python (Cisco) · <strong>Prática nos projetos:</strong> mapa Full Stack do roadmap.sh, começando por Git e GitHub.</p>
 
 <h2>Certificações</h2>
 <p><strong>Scrum Foundation Professional Certificate (SFPC)</strong> · CertiProf, 2022 · <strong>AWS:</strong> Developing Generative AI Solutions, Essentials of Prompt Engineering, Developing Machine Learning Solutions (2026), Responsible AI Practices, Fundamentals of ML and AI (2025) · <strong>Coursera:</strong> Introduction to AI (2025) · <strong>Asimov Academy:</strong> Python para IA (2025) · <strong>CESAR School:</strong> Agilidade, Techdesign (2025)</p>

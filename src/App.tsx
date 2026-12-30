@@ -4,6 +4,7 @@ import {
   codigoAberto,
   depoimentos,
   estudos,
+  estudosAtuais,
   experiencias,
   formacao,
   instituicoes,
@@ -422,6 +423,20 @@ export default function App() {
               ))}
             </ul>
           </div>
+        </Secao>
+
+        {/* Estudos de agora: um cartão por curso, com o andamento verdadeiro. Os dados vêm de src/data.ts. */}
+        <Secao id="estudos" titulo="O que estou estudando">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Percorre a lista e desenha um cartão para cada curso; "key" é o nome, que não se repete. */}
+            {estudosAtuais.map((e) => (
+              <li key={e.nome} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+                <p className="text-sm font-semibold">{e.nome}</p>
+                <p className="text-xs text-[var(--muted)]">{e.onde}</p>
+                <p className="mt-1 text-xs font-medium text-[var(--accent)]">{e.situacao}</p>
+              </li>
+            ))}
+          </ul>
         </Secao>
 
         <Secao id="stack" titulo="Stack">
