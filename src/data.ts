@@ -116,15 +116,6 @@ export const instituicoes: Instituicao[] = [
     site: 'https://www.sambocbsa.com.br/',
   },
   {
-    sigla: 'IBTO',
-    nome: 'Instituto Brasileiro de Treinamento Operacional',
-    // 20/12/2026: projeto pausado, esperando a diretoria.
-    trabalho:
-      'Site institucional no ar e plataforma de cursos em homologação (ambiente de teste). O projeto está em pausa, esperando a diretoria para o piloto. Já construído: matrículas com conferência de comprovante, provas de múltipla escolha corrigidas no servidor, certificados com número de série e validação pública, livro-caixa e relatórios financeiros, anuidade dos filiados, Rede Nacional de instrutores por estado, três idiomas, política de privacidade (LGPD) e testes automáticos de acessibilidade e desempenho a cada publicação.',
-    stack: ['React', 'TypeScript', 'Laravel 13', 'Inertia', 'MySQL', 'Pest', 'GitHub Actions'],
-    site: 'https://ib-to.org',
-  },
-  {
     // 09/12/2026: site no ar com domínio próprio; o Gleyson liberou o nome e o link.
     sigla: 'Ragnar Ukraine Course',
     nome: 'Plataforma de cursos de um instrutor de drones táticos',
@@ -304,22 +295,6 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
     descricao: 'Trabalho para organizações reais. Os privados aparecem sem o nome do cliente.',
     projetos: [
       {
-        titulo: 'IBTO · site institucional',
-        // 30/12/2026: o repositório virou privado, por isso saiu o link.
-        privado: true,
-        serve: 'Site do Instituto Brasileiro de Treinamento Operacional, com blog, eventos e Rede Nacional de instrutores.',
-        agora: 'No ar, com 53 tarefas concluídas.',
-        proximo: 'Em pausa: seguir depois da reunião com a diretoria.',
-      },
-      {
-        titulo: 'IBTO · plataforma de cursos',
-        // 30/12/2026: o repositório virou privado, por isso saiu o link.
-        privado: true,
-        serve: 'Cursos online com matrícula, provas, certificados com validação pública e área do filiado.',
-        agora: 'Em homologação (ambiente de teste); projeto em pausa.',
-        proximo: 'Piloto com a diretoria e publicação.',
-      },
-      {
         // O repositório da CBSA é da própria confederação; por isso não há link para o meu GitHub.
         titulo: 'CBSA · portal e painel',
         privado: true,
@@ -494,7 +469,7 @@ export const experiencias: Experiencia[] = [
     periodo: '2024 – atual',
     itens: [
       'Criação do Dojo Manager, do SoFi OS e do Lagartixa de Fogo: ideia, requisitos, testes e código em pair programming com IA',
-      'Plataformas em Laravel + React para o IBTO e para um instrutor de drones táticos',
+      'Plataforma de cursos em Laravel + React para um instrutor de drones táticos',
       'Portal e novo painel em Laravel para a CBSA; trabalho para Takimura Fight, COBRAM e MAIC',
     ],
   },
@@ -588,7 +563,7 @@ export const stack: { grupo: string; descricao: string; itens: string[] }[] = [
     ],
   },
   {
-    // Laravel subiu para o grupo de cima em 24/10/2026 (IBTO e CBSA); Pest e Inertia entraram aqui.
+    // Laravel subiu para o grupo de cima em 24/10/2026; Pest e Inertia entraram aqui.
     grupo: 'Em prática',
     descricao: 'Já uso, mas ainda estou ganhando profundidade.',
     itens: ['Inertia', 'Pest', 'Vitest', 'Acessibilidade (WCAG)', 'SEO', 'Lighthouse'],
