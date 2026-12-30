@@ -7,9 +7,11 @@ export const perfil = {
   titulo: 'Desenvolvedor Full Stack Júnior · Estudante de Engenharia de Software',
   // 09/12/2026: busco só vagas 100% remotas, por isso o topo diz apenas "remoto".
   // Texto do topo: país e modo de trabalho.
-  local: 'Brazil · remoto',
+  local: 'Brasil · 100% remoto',
+  // Frase de destaque do topo: diz logo ao recrutador que vaga eu busco e em que formato.
+  busca: 'Busco vaga CLT ou estágio em suporte, implantação ou desenvolvimento júnior.',
   resumo:
-    'Mais de 14 anos levando tecnologia para o dia a dia de negócios reais. Hoje curso Engenharia de Software e aprendo construindo: SaaS para artes marciais, educação e pequenos negócios, do banco de dados à tela.',
+    'Há mais de 14 anos ajudo pessoas e empresas a usar tecnologia no dia a dia. Agora também construo os sistemas, enquanto curso Engenharia de Software.',
   email: 'gleysonasilva@gmail.com',
   linkedin: 'https://www.linkedin.com/in/gleysonatanazio/',
   github: 'https://github.com/atnzpe',
@@ -19,6 +21,49 @@ export const perfil = {
   foto: 'foto-gleyson.jpg',
 }
 
+// Repositórios públicos que desde 30/12/2026 ficam na organização da 3DroneAssú, e não mais na minha conta.
+const repositoriosDaEmpresa = ['app-receitas', 'dose-certa', 'gestor-delivery', 'smart-manager-pro', 'ocb']
+
+// Monta o endereço de um repositório no GitHub.
+// Argumento: nome = nome do repositório (ex.: 'dose-certa').
+// Devolve: o endereço completo, na organização da empresa ou, se o nome não estiver na lista acima, na minha conta.
+export function enderecoRepo(nome: string) {
+  return repositoriosDaEmpresa.includes(nome) ? `https://github.com/3droneassu/${nome}` : `${perfil.github}/${nome}`
+}
+
+// Números em destaque logo abaixo do topo. Cada um tem o valor e uma explicação curta.
+// Todos vêm da experiência e do histórico da faculdade; atualize aqui quando mudarem.
+export const numeros = [
+  { valor: '14+ anos', texto: 'em suporte e implantação de sistemas' },
+  // PDV = ponto de venda, o caixa da loja.
+  { valor: '4.500+', texto: 'caixas de loja (PDVs) implantados e atendidos no Grupo Boticário, em equipe' },
+  { valor: '23 de 49', texto: 'disciplinas concluídas em Engenharia de Software' },
+]
+
+// Quadro "Minha situação hoje": respostas diretas ao que um recrutador quer saber.
+// Só entra o que é verdade agora; revise quando a situação mudar.
+export const situacao = [
+  {
+    titulo: 'Onde estou',
+    texto: 'Encerrei meu último trabalho em novembro de 2026. Hoje curso Engenharia de Software e Eletricista Industrial, cuido dos meus projetos e busco uma nova vaga.',
+  },
+  {
+    titulo: 'O que já entrego',
+    texto: 'Suporte, implantação, migração de dados e treinamento de equipes. Nos projetos: entender a necessidade, definir requisitos e testar.',
+  },
+  {
+    titulo: 'O que estou desenvolvendo',
+    texto: 'Programo com apoio de IA, reviso e testo o que vai para o ar. Estou estudando para escrever cada vez mais código por conta própria.',
+  },
+]
+
+// Resumo do "Sobre": dois parágrafos curtos, sem termo técnico, para qualquer pessoa entender.
+export const sobreCurto = [
+  'Passei a carreira ao lado de quem usa o sistema: atendi restaurantes, implantei sistemas em lojas de franquia e treinei equipes. Aprendi a ouvir primeiro, explicar com calma e só dar por pronto depois de testar.',
+  'Hoje levo esse olhar para o desenvolvimento de software. Crio sistemas para academias, oficinas e pequenos negócios, e conto com clareza o que já funciona e o que ainda está em construção.',
+]
+
+// Texto do "Sobre" completo: na página fica dentro de "Ler a história completa"; também vai para o llms-full.txt.
 export const sobre = [
   'Tenho mais de 14 anos em suporte B2B, infraestrutura e implantação de sistemas: suporte ao NCR Colibri, onboarding em food service e, no Grupo Boticário, implantação e sustentação de mais de 4.500 PDVs em franquias, incluindo migrações de dados de sistemas legados.',
   // Experiência de out a nov/2026 (saída em 30/11/2026): o olhar de implantação aplicado ao estoque.
@@ -374,8 +419,9 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         repo: 'gestor-delivery',
         privado: false,
         serve: 'Gestão de salões e de delivery com painel de cozinha, feitos em Google Apps Script.',
-        agora: 'Encerrados; a lógica de pedidos serviu de base para o SoFi OS.',
-        proximo: 'Fica como referência.',
+        // 30/12/2026: agora ficam na organização da 3DroneAssú; ainda não são oferecidos a clientes.
+        agora: 'Versões de estudo, guardadas na organização da 3DroneAssú; ainda não estão prontas para uso real.',
+        proximo: 'Refazer com calma, depois dos produtos que já estão em andamento.',
       },
       {
         // 24/12/2026: sem link até a limpeza do repositório antigo (issue #8 do Lagartixa de Fogo).
@@ -393,12 +439,22 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         proximo: 'As funções entram no Dojo Manager.',
       },
       {
+        // 30/12/2026: saiu da lista de estudos porque virou um produto planejado da 3DroneAssú.
+        titulo: 'ocb',
+        repo: 'ocb',
+        privado: false,
+        serve: 'Organizador das contas da casa, com orientações simples para cuidar do dinheiro.',
+        agora: 'Projeto de estudo que virou ideia de produto; ainda não está pronto para uso real.',
+        proximo: 'Definir a primeira versão, depois dos produtos que já estão em andamento.',
+      },
+      {
         titulo: 'krav_maga_analyzer',
         repo: 'krav_maga_analyzer',
         privado: false,
         serve: 'Compara o vídeo do aluno com o do mestre e dá uma pontuação ao movimento.',
         agora: 'Protótipo em Python.',
-        proximo: 'Avaliar como função futura do Dojo Manager.',
+        // Decisão de 30/12/2026.
+        proximo: 'Entrar no Dojo Manager, depois do primeiro piloto.',
       },
     ],
   },
@@ -421,7 +477,7 @@ export const mapaProjetos: { grupo: string; descricao: string; projetos: Projeto
         privado: false,
         serve: 'Guia de receitas que funciona sem internet, com login, categorias, favoritos e tema claro e escuro.',
         agora: 'Funciona no computador, em arquitetura MVVM.',
-        proximo: 'Gerar o APK e testar no celular.',
+        proximo: 'Corrigir os testes automáticos, gerar o APK e testar no celular.',
       },
       {
         titulo: 'dose-certa',
@@ -443,7 +499,7 @@ export const estudos = {
   publicos: [
     // quiz_sfpc, app-receitas e dose-certa saíram daqui em 15/11/2026: viraram o grupo "Apps Android".
     'regressao-linear', 'page-teste', 'ia-com-python',
-    'processar-imagem-py', 'ocb', 'ape', 'bank_system_python', 'lista_de_compras', 'geracpfpython',
+    'processar-imagem-py', 'ape', 'bank_system_python', 'lista_de_compras', 'geracpfpython',
     'ebook-da-cozinha-para-o-codigo', 'friendly-memory', 'PythonExercicios', 'studious-adventure',
     'ursos_e_cobras', 'supreme-adventure', 'blog-dev-frontend', 'blog-dev-backend',
     'Bootcamp-BairesDev---Machine-Learning-Training', 'supreme-octo-train',
@@ -472,8 +528,7 @@ export const experiencias: Experiencia[] = [
       'Projeto de inventário de mais de 31 mil produtos ativos: fiz o diagnóstico e o plano e deixei a contagem com a equipe',
       'Treinamento da equipe no app de consulta de preço usado na contagem do estoque pelo celular',
       'Diagnóstico com dados do ERP (leitura autorizada do banco): saldos negativos, cadastros repetidos e produtos sem grupo, priorizando os itens que mais vendem',
-      'Plano em 9 sprints semanais com Scrum: daily de 15 minutos, definição de pronto em cada tarefa e review e retrospectiva aos sábados',
-      'Rotina do setor com horários e metas diárias, reposição por setor combinada com a equipe de vendas e painel compartilhado com a equipe',
+      'Plano de trabalho em 9 etapas semanais, com metas e painel compartilhado com a equipe',
     ],
   },
   {
@@ -481,6 +536,8 @@ export const experiencias: Experiencia[] = [
     empresa: 'Projetos próprios, clientes e trabalho voluntário',
     periodo: '2024 – atual',
     itens: [
+      // 30/12/2026: a empresa ainda não tem cliente pagante; por isso, "em preparação".
+      '3DroneAssú, minha empresa de tecnologia para pequenas lojas: em preparação',
       'Criação do Dojo Manager, do SoFi OS e do Lagartixa de Fogo: ideia, requisitos, testes e código em pair programming com IA',
       'Plataforma de cursos em Laravel + React para um instrutor de drones táticos',
       'Portal e novo painel em Laravel para a CBSA; trabalho para Takimura Fight, COBRAM e MAIC',
@@ -536,18 +593,19 @@ export const formacao = [
   { curso: 'Metrologia Dimensional', instituicao: 'IFOPI', status: '2026' },
 ]
 
-// Cursos livres e trilhas de agora (30/12/2026). Cada item tem:
+// Estudos, em dois momentos (30/12/2026). Cada item tem:
+// - fase: 'Agora' (já comecei) ou 'Depois' (já me inscrevi e ainda vai começar);
 // - nome: o curso ou a trilha (ex.: 'Claude Code 101');
 // - onde: quem oferece (ex.: 'Claude Academy');
 // - situacao: a verdade sobre o andamento. Só vira certificação quando for concluído.
+// A faculdade e o curso de Eletricista aparecem só na formação, para não repetir.
 // Datas e horários de estudo ficam fora daqui de propósito (privacidade).
-export const estudosAtuais = [
-  { nome: 'Claude Code 101', onde: 'Claude Academy', situacao: 'em andamento · 3 de 12 aulas' },
-  { nome: 'Certificado de IA do Google', onde: 'Coursera, pelo CIEE', situacao: 'inscrito · começo em jan/2027' },
-  { nome: 'Fundamentos do Python 1', onde: 'Cisco', situacao: 'inscrito · depois do curso de IA' },
-  { nome: 'Fundamentos do Python 2', onde: 'Cisco', situacao: 'inscrito · depois do Python 1' },
-  { nome: 'Ciência de Dados com Python', onde: 'Cisco', situacao: 'inscrito · depois do Python 2' },
-  { nome: 'Mapa Full Stack, começando por Git e GitHub', onde: 'roadmap.sh', situacao: 'guia de estudo · pratico nos meus projetos' },
+export const estudosAtuais: { fase: 'Agora' | 'Depois'; nome: string; onde: string; situacao: string }[] = [
+  { fase: 'Agora', nome: 'Claude Code 101', onde: 'Claude Academy', situacao: '3 de 12 aulas' },
+  { fase: 'Agora', nome: 'Git e GitHub', onde: 'guia do roadmap.sh', situacao: 'praticando nos projetos' },
+  { fase: 'Depois', nome: 'Certificado de IA do Google', onde: 'Coursera, pelo CIEE', situacao: 'começa em jan/2027' },
+  { fase: 'Depois', nome: 'Fundamentos do Python 1 e 2', onde: 'Cisco', situacao: 'inscrito' },
+  { fase: 'Depois', nome: 'Ciência de Dados com Python', onde: 'Cisco', situacao: 'inscrito' },
 ]
 
 export const certificacoes = [
@@ -565,25 +623,27 @@ export const certificacoes = [
   { nome: 'Agilidade: Soluções de Techdesign', emissor: 'CESAR School · 2025' },
 ]
 
-// Stack por nível de domínio, de forma sincera.
+// Ferramentas agrupadas pelo que fazem, para quem não é da área também entender.
+// "Ainda aprofundando" mostra com sinceridade o que já uso, mas ainda não domino.
 export const stack: { grupo: string; descricao: string; itens: string[] }[] = [
   {
-    grupo: 'Uso nos meus projetos',
-    descricao: 'Ferramentas com que já entreguei funcionalidades em produção ou em projetos ativos.',
-    itens: [
-      'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Bun', 'Supabase', 'PostgreSQL', 'PHP', 'Laravel', 'MySQL',
-      'Python', 'Flet', 'Firebase', 'Google Apps Script', 'Git', 'GitHub Actions', 'Vercel', 'Claude Code', 'Gemini',
-    ],
+    grupo: 'Telas e sites',
+    descricao: 'O que a pessoa vê e usa.',
+    itens: ['React', 'TypeScript', 'Tailwind CSS', 'Flet'],
   },
   {
-    // Laravel subiu para o grupo de cima em 24/10/2026; Pest e Inertia entraram aqui.
-    grupo: 'Em prática',
-    descricao: 'Já uso, mas ainda estou ganhando profundidade.',
-    itens: ['Inertia', 'Pest', 'Vitest', 'Acessibilidade (WCAG)', 'SEO', 'Lighthouse'],
+    grupo: 'Sistemas e dados',
+    descricao: 'O que funciona por trás da tela.',
+    itens: ['PHP', 'Laravel', 'Python', 'MySQL', 'PostgreSQL', 'Supabase', 'Google Apps Script'],
   },
   {
-    grupo: 'Estudando',
-    descricao: 'Próximos passos de estudo, aplicados aos meus projetos.',
-    itens: ['FastAPI', 'pytest'],
+    grupo: 'Publicação e apoio de IA',
+    descricao: 'Como guardo, publico e acelero o trabalho.',
+    itens: ['Git', 'GitHub Actions', 'Vercel', 'Claude Code', 'Gemini'],
+  },
+  {
+    grupo: 'Ainda aprofundando',
+    descricao: 'Já uso, mas ainda estou aprendendo.',
+    itens: ['Testes automáticos (Pest e Vitest)', 'Acessibilidade (WCAG)', 'SEO'],
   },
 ]
