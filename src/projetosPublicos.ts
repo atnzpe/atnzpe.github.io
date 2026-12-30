@@ -19,7 +19,7 @@ export type ProjetoPublico = {
 }
 
 // criarId: transforma um nome em código. Recebe "SoFi OS" e devolve "sofi-os".
-function criarId(nome: string): string {
+export function criarId(nome: string): string {
   return nome
     .normalize('NFD') // separa a letra do acento: "ú" vira "u" + "´"
     .replace(/[\u0300-\u036f]/g, '') // apaga os acentos que foram separados
@@ -30,7 +30,7 @@ function criarId(nome: string): string {
 
 // É um modelo: a mesma função roda uma vez para cada produto, e cada um traz os próprios dados.
 // converterProduto: recebe um produto do data.ts e devolve a ficha no formato do projetos.json.
-function converterProduto(produto: Produto): ProjetoPublico {
+export function converterProduto(produto: Produto): ProjetoPublico {
   return {
     id: criarId(produto.nome), // código criado a partir do nome
     tipo: 'produto', // fixo: tudo que passa por esta função é produto próprio
@@ -44,7 +44,7 @@ function converterProduto(produto: Produto): ProjetoPublico {
 // Mesma ideia do converterProduto, agora para as instituições. É um modelo: roda uma vez para cada uma.
 // converterInstituicao: recebe uma instituição do data.ts e devolve a ficha no mesmo formato.
 // Campos que a instituição tem: sigla, nome, frase, trabalho, stack e site (o site pode não existir).
-function converterInstituicao(instituicao: Instituicao): ProjetoPublico {
+export function converterInstituicao(instituicao: Instituicao): ProjetoPublico {
   return {
     id: criarId(instituicao.sigla), // código criado a partir da sigla
     tipo: 'instituicao', // fixo: tudo que passa por esta função é trabalho com instituição

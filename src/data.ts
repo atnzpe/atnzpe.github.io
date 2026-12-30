@@ -534,7 +534,8 @@ export const experiencias: Experiencia[] = [
   {
     cargo: 'Desenvolvedor Full Stack Júnior',
     empresa: 'Projetos próprios, clientes e trabalho voluntário',
-    periodo: '2024 – atual',
+    // Data do LinkedIn, que é a fonte da verdade (corrigido em 30/12/2026; antes dizia 2024).
+    periodo: 'fev/2026 – atual',
     itens: [
       // 30/12/2026: a empresa ainda não tem cliente pagante; por isso, "em preparação".
       '3DroneAssú, minha empresa de tecnologia para pequenas lojas: em preparação',

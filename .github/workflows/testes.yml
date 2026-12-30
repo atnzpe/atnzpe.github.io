@@ -1,0 +1,27 @@
+# Arquivo: testes.yml
+# Para que serve: roda os testes sozinho em cada pull request (pedido de juntar código na versão principal).
+# Se um teste falhar, o PR fica com um X vermelho e não deve ser juntado.
+name: Testes
+
+# Quando roda: ao abrir ou atualizar um pull request.
+on:
+  pull_request:
+
+# Permissão mínima: só ler o código.
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      # Baixa o código do projeto.
+      - uses: actions/checkout@v4
+      # Instala o Bun, o programa que baixa as dependências e roda os comandos.
+      - uses: oven-sh/setup-bun@v2
+      # Instala exatamente as versões anotadas no bun.lock.
+      - run: bun install --frozen-lockfile
+      # Roda os testes.
+      - run: bun run test
+      # Monta o site, para garantir que ele também pode ser publicado.
+      - run: bun run build

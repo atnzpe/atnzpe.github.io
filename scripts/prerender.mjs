@@ -81,6 +81,21 @@ writeFileSync(
   JSON.stringify({ versao: 1, atualizadoEm: hoje, projetos: projetosPublicos }, null, 2) + '\n',
 )
 console.log(`projetos.json: ${projetosPublicos.length} projetos gravados`)
+// perfil.json: a versão única dos dados de carreira. O perfil do GitHub compara o texto dele com este arquivo.
+writeFileSync(
+  resolve('dist/perfil.json'),
+  JSON.stringify(
+    {
+      versao: 1,
+      atualizadoEm: hoje,
+      busca: perfil.busca,
+      local: perfil.local,
+      experiencias: experiencias.map(({ cargo, empresa, periodo }) => ({ cargo, empresa, periodo })),
+    },
+    null,
+    2,
+  ) + '\n',
+)
 // Se alguma ficha está incompleta, avisa quais são; se todas estão completas, não mostra nada.
 if (projetosIncompletos.length > 0) console.warn(`projetos.json: falta completar ${projetosIncompletos.join(', ')}`)
 
